@@ -31,7 +31,7 @@ LIMIT_SECONDS = 180
 SKILL_FILE = ROOT / "skills/tsv-incident-rehearsal/SKILL.md"
 
 
-def run_arm(directory, db, arm, model, skill):
+def run_arm(directory, db, arm, model, skill, *, server_args=None):
     work = directory / arm
     work.mkdir()
     command = [
@@ -40,7 +40,8 @@ def run_arm(directory, db, arm, model, skill):
         "--disable", "shell_tool", "--disable", "apps", "--disable", "plugins",
     ]
     for key, value in {
-        "command": sys.executable, "args": ["-B", "-m", "anti_tsv.server", "--role", f"rehearsal-{arm}", "--db", str(db)],
+        "command": sys.executable, "args": server_args if server_args is not None else [
+            "-B", "-m", "anti_tsv.server", "--role", f"rehearsal-{arm}", "--db", str(db)],
         "cwd": str(ROOT), "required": True,
         "tools.read_trial.approval_mode": "approve", "tools.submit_judgment.approval_mode": "approve",
     }.items():

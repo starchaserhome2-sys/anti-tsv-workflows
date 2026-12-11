@@ -4,6 +4,8 @@
 
 A configuration service and its test fake both returned success. The fake had already committed the first observer's change before the second observer finished validating. If the second observer rejected the change, the two implementations left different histories. This repository turns that defect from my Six Vessel (TSV) project into a working example of how AI employees can hand off engineering work, qualify a repair and test a lesson on a new incident.
 
+**Applied to Dots-MLQAHFTSS.** The same role workflow ran the Dots calendar code against 24 native checks. It returned an archived candidate that had passed its original tests, caught a false claim of complete market-data coverage, and accepted the maintained implementation. Two fresh Codex reviewers then judged five new incidents. [Field report and recorded evidence](research/dots_calendar/README.md)
+
 **Try the employer lab.** A catalogue search test passes, a writer vetoes an index change, and the next SKU disappears from search. Run the failing application, try repairing it, or inspect a completed run. The lab covers every tool exposed by the eight role endpoints. [Test codebase and quick start](employer_lab/README.md) · [Worked results](employer_lab/SAMPLE_RUN.md)
 
 ```sh

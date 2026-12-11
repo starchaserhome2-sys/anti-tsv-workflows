@@ -6,7 +6,7 @@ import sqlite3
 from contextlib import closing
 
 from .change import dispatch as read_workflow
-from .change import REQUIREMENT
+from .change import check_profile
 from .contracts import IDENTIFIER, choices, fields, prose, validate
 from .rehearsal_cases import INSTRUCTIONS, RUBRIC, adjudicate, incidents
 
@@ -63,18 +63,20 @@ def _encode(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
-def _source(db_path, source_id):
-    case = read_workflow(db_path, "owner", "read_change", {"case_id": source_id})
+def _source(db_path, source_id, profile):
+    case = read_workflow(db_path, "owner", "read_change", {"case_id": source_id}, profile=profile)
     receipt = case.get("verification") or {}
-    if case["requirement"] != REQUIREMENT or case["status"] != "ACCEPTED" or receipt.get("passed") is not True:
+    if case["status"] != "ACCEPTED" or receipt.get("passed") is not True:
         raise ValueError("The lesson must cite an accepted independently verified repair.")
     source = {key: case[key] for key in ("case_id", "revision", "requirement_sha256", "candidate_sha256",
                                         "verifier_sha256", "candidate_revision")}
     source["reviewed_receipt_sha256"] = case["review"]["receipt_sha256"]
+    if profile is not None:
+        source["requirement"] = case["requirement"]
     return source
 
 
-def _freeze_study(db, args, source):
+def _freeze_study(db, args, source, profile):
     study_id = args["study_id"]
     source_json = _encode(source)
     existing = db.execute("SELECT * FROM rehearsal_studies WHERE study_id = ?", (study_id,)).fetchone()
@@ -84,12 +86,25 @@ def _freeze_study(db, args, source):
         ):
             raise ValueError("Study already exists with different source, assessor or lesson.")
         return
-    packets = incidents()
-    suite = _encode({"instructions": INSTRUCTIONS, "packets": packets,
-                    "answers": {p["incident_id"]: adjudicate(p) for p in packets}})
+    if profile is None:
+        packets = incidents()
+        rubric = RUBRIC
+        suite = _encode({"instructions": INSTRUCTIONS, "packets": packets,
+                         "answers": {p["incident_id"]: adjudicate(p) for p in packets}})
+    else:
+        defined = profile.rehearsal_suite()
+        rubric = defined["rubric"]
+        ids = [packet["incident_id"] for packet in defined["packets"]]
+        for incident_id in ids:
+            validate(incident_id, IDENTIFIER, "incident_id")
+        answers = defined["answers"]
+        if (not ids or len(set(ids)) != len(ids) or set(ids) != set(answers)
+                or any(answer.get("expected_decision") not in ("accept", "hold") for answer in answers.values())):
+            raise ValueError("Each rehearsal packet requires a unique incident ID and one answer.")
+        suite = _encode(defined)
     suite_hash = hashlib.sha256(suite.encode()).hexdigest()
     db.execute("INSERT INTO rehearsal_studies VALUES (?, ?, ?, ?, ?, ?, ?)",
-               (study_id, source_json, args["lesson"], args["assessor"], suite, RUBRIC, suite_hash))
+               (study_id, source_json, args["lesson"], args["assessor"], suite, rubric, suite_hash))
 
 
 def _submit(db, args, suite):
@@ -127,12 +142,15 @@ def _paired_results(suite, judgments):
                 scores[arm]["false_holds"] += 1
             pair[arm] = {"decision": decision, "reason": judgment["reason"], "correct": correct}
         pairs.append(pair)
+    scope = "Decision accuracy on these paired synthetic incidents. Reasons are retained for human review."
+    if "rubric" in suite:
+        scope = "Decision accuracy on the paired incidents in the frozen study. Reasons are retained for human review."
     return {"per_condition": scores, "paired_incidents": pairs,
             "correct_delta_lesson_minus_baseline": scores["lesson"]["correct"] - scores["baseline"]["correct"],
-            "scoring_scope": "Decision accuracy on these paired synthetic incidents. Reasons are retained for human review."}
+            "scoring_scope": scope}
 
 
-def dispatch(db_path, role, name, args):
+def dispatch(db_path, role, name, args, *, profile=None):
     if name not in TOOL_CATALOG:
         raise ValueError("Unknown rehearsal tool.")
     allowed, _, schema = TOOL_CATALOG[name]
@@ -144,7 +162,7 @@ def dispatch(db_path, role, name, args):
     for key in ("lesson", "assessor", "reason"):
         if key in args and not args[key].strip():
             raise ValueError(f"{key} must contain text.")
-    source = _source(db_path, args["source_case_id"]) if name == "open_rehearsal" else None
+    source = _source(db_path, args["source_case_id"], profile) if name == "open_rehearsal" else None
     study_id = args["study_id"]
     with closing(sqlite3.connect(db_path, timeout=15)) as db, db:
         db.row_factory = sqlite3.Row
@@ -153,10 +171,12 @@ def dispatch(db_path, role, name, args):
         mutable = name in ("open_rehearsal", "submit_judgment", "score_rehearsal")
         db.execute("BEGIN IMMEDIATE" if mutable else "BEGIN")
         if name == "open_rehearsal":
-            _freeze_study(db, args, source)
+            _freeze_study(db, args, source, profile)
         study = db.execute("SELECT * FROM rehearsal_studies WHERE study_id=?", (study_id,)).fetchone()
         if study is None:
             raise ValueError("Unknown rehearsal study.")
+        source = json.loads(study["source"])
+        check_profile(source, profile)
         suite = json.loads(study["suite"])
         if name == "submit_judgment":
             return _submit(db, args, suite)
@@ -174,7 +194,7 @@ def dispatch(db_path, role, name, args):
         completed = len(judgments) == len(suite["packets"]) * len(CONDITIONS)
         saved = db.execute("SELECT scorecard FROM rehearsal_scores WHERE study_id=?", (study_id,)).fetchone()
         stage = "READY_TO_SCORE" if completed else "COLLECTING"
-        summary = {"study_id": study_id, "assessor": study["assessor"], "source": json.loads(study["source"]),
+        summary = {"study_id": study_id, "assessor": study["assessor"], "source": source,
                    "rubric": study["rubric"], "suite_sha256": study["suite_sha256"],
                    "incidents_per_condition": len(suite["packets"]), "stage": "SCORED" if saved else stage,
                    "frozen": {arm: sum(r["condition"] == arm for r in judgments) for arm in CONDITIONS}}

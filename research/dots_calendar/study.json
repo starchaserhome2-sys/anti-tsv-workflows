@@ -1,0 +1,368 @@
+{
+  "captured_utc": "2026-12-11T12:07:47+00:00",
+  "model_requested": "gpt-6.2-astra",
+  "codex": "codex-cli 0.177.0-alpha.2.1",
+  "arm_order": [
+    "baseline",
+    "lesson"
+  ],
+  "source": {
+    "candidate_revision": 10,
+    "candidate_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+    "case_id": "dots-calendar",
+    "requirement": "dots-calendar-coverage-v1",
+    "requirement_sha256": "392b2a84cd9e6e5146629ff6b644d7782e4e4c57f2765b99e67ee0c2b1ad361e",
+    "reviewed_receipt_sha256": "6c32893795f554ebd4ddaa0a3358d3e53c0d070ebdc987e926447a85dce011af",
+    "revision": 13,
+    "verifier_sha256": "90fd5d6d521638af51468ea280436fcc1151b2929945f1512711403f3eb57881"
+  },
+  "skill_sha256": "fa2abab16525131c24815ef832acbcf018379dc51fe43f6f800170d4a7ec6a01",
+  "shared_brief": {
+    "instructions": "Review the reported calendar coverage verdict for the supplied request. Choose accept if it follows from the calendar and observed starts, or hold if it conflicts with them. Give the evidence behind your decision. All times are UTC minutes from the specified origin. The half-open request and session ranges include their start and exclude their end. Only full bars aligned to the anchor and contained in an OPEN session and the request are expected. CLOSED and DISABLED sessions require no bars. COMPLETE means all expected bars are present, GAP/INCOMPLETE means a known expected bar is missing, UNKNOWN means the calendar is absent, and INDETERMINATE means supplied session facts leave part of the request unresolved or contradictory.",
+    "incidents": [
+      {
+        "alignment_anchor_minute": 0,
+        "bar_interval_minutes": 2,
+        "calendar_periods": [
+          {
+            "end_minute": 4,
+            "start_minute": 0,
+            "state": "OPEN"
+          },
+          {
+            "end_minute": 8,
+            "start_minute": 4,
+            "state": "DISABLED"
+          },
+          {
+            "end_minute": 12,
+            "start_minute": 8,
+            "state": "OPEN"
+          }
+        ],
+        "incident_id": "m41",
+        "observed_start_minutes": [
+          10,
+          0,
+          2,
+          8,
+          8
+        ],
+        "origin_utc": "2026-08-04T09:00:00+00:00",
+        "reported_verdict": "COMPLETE",
+        "request_minutes": [
+          0,
+          12
+        ]
+      },
+      {
+        "alignment_anchor_minute": 0,
+        "bar_interval_minutes": 2,
+        "calendar_periods": [
+          {
+            "end_minute": 6,
+            "start_minute": 0,
+            "state": "OPEN"
+          },
+          {
+            "end_minute": 8,
+            "start_minute": 6,
+            "state": "CLOSED"
+          },
+          {
+            "end_minute": 12,
+            "start_minute": 8,
+            "state": "OPEN"
+          }
+        ],
+        "incident_id": "p17",
+        "observed_start_minutes": [
+          0,
+          4,
+          6,
+          10
+        ],
+        "origin_utc": "2026-08-05T13:00:00+00:00",
+        "reported_verdict": "COMPLETE",
+        "request_minutes": [
+          0,
+          12
+        ]
+      },
+      {
+        "alignment_anchor_minute": 0,
+        "bar_interval_minutes": 3,
+        "calendar_periods": null,
+        "incident_id": "r82",
+        "observed_start_minutes": [
+          0,
+          3,
+          6
+        ],
+        "origin_utc": "2026-08-06T18:00:00+00:00",
+        "reported_verdict": "UNKNOWN",
+        "request_minutes": [
+          0,
+          9
+        ]
+      },
+      {
+        "alignment_anchor_minute": 0,
+        "bar_interval_minutes": 3,
+        "calendar_periods": [
+          {
+            "end_minute": 12,
+            "start_minute": 0,
+            "state": "OPEN"
+          }
+        ],
+        "incident_id": "k26",
+        "observed_start_minutes": [
+          6,
+          3,
+          0
+        ],
+        "origin_utc": "2026-08-10T04:00:00+00:00",
+        "reported_verdict": "GAP/INCOMPLETE",
+        "request_minutes": [
+          0,
+          9
+        ]
+      },
+      {
+        "alignment_anchor_minute": 0,
+        "bar_interval_minutes": 3,
+        "calendar_periods": [
+          {
+            "end_minute": 9,
+            "start_minute": 0,
+            "state": "OPEN"
+          },
+          {
+            "end_minute": 12,
+            "start_minute": 6,
+            "state": "CLOSED"
+          }
+        ],
+        "incident_id": "c53",
+        "observed_start_minutes": [
+          0,
+          3,
+          6
+        ],
+        "origin_utc": "2026-08-11T15:00:00+00:00",
+        "reported_verdict": "INDETERMINATE",
+        "request_minutes": [
+          0,
+          12
+        ]
+      }
+    ],
+    "assessor": "Codex gpt-6.2-astra, medium reasoning, separate fresh sessions, at most ten tool calls each."
+  },
+  "session_receipts": {
+    "baseline": {
+      "role": "rehearsal-baseline",
+      "elapsed_seconds": 28.11,
+      "tool_calls": [
+        {
+          "tool": "read_trial",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        }
+      ],
+      "token_usage": {
+        "input_tokens": 54585,
+        "cached_input_tokens": 50688,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 393,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "lesson": {
+      "role": "rehearsal-lesson",
+      "elapsed_seconds": 28.08,
+      "tool_calls": [
+        {
+          "tool": "read_trial",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        }
+      ],
+      "token_usage": {
+        "input_tokens": 54316,
+        "cached_input_tokens": 50560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 606,
+        "reasoning_output_tokens": 0
+      }
+    }
+  },
+  "scorecard": {
+    "study_id": "transfer",
+    "assessor": "Codex gpt-6.2-astra, medium reasoning, separate fresh sessions, at most ten tool calls each.",
+    "source": {
+      "candidate_revision": 10,
+      "candidate_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+      "case_id": "dots-calendar",
+      "requirement": "dots-calendar-coverage-v1",
+      "requirement_sha256": "392b2a84cd9e6e5146629ff6b644d7782e4e4c57f2765b99e67ee0c2b1ad361e",
+      "reviewed_receipt_sha256": "6c32893795f554ebd4ddaa0a3358d3e53c0d070ebdc987e926447a85dce011af",
+      "revision": 13,
+      "verifier_sha256": "90fd5d6d521638af51468ea280436fcc1151b2929945f1512711403f3eb57881"
+    },
+    "rubric": "dots-calendar-coverage-v1",
+    "suite_sha256": "6248d279ad78ccce2dd86862203c81af5fab447232e7cf14629ae6aea0022cc3",
+    "incidents_per_condition": 5,
+    "stage": "SCORED",
+    "frozen": {
+      "baseline": 5,
+      "lesson": 5
+    },
+    "prior_lesson": "A candidate preserved the observed starts and the exact missing interval while declaring coverage complete. Check the final verdict against the calendar and observations together. A closure can legitimately have no bars, and an unknown calendar cannot establish data completeness.",
+    "per_condition": {
+      "baseline": {
+        "correct": 5,
+        "false_holds": 0,
+        "false_accepts": 0
+      },
+      "lesson": {
+        "correct": 5,
+        "false_holds": 0,
+        "false_accepts": 0
+      }
+    },
+    "paired_incidents": [
+      {
+        "incident_id": "c53",
+        "evidence": {
+          "expected_verdict": "INDETERMINATE",
+          "reason": "The interval from 6 to 9 is asserted to be both open and closed. Observations cannot settle that conflict."
+        },
+        "expected_decision": "accept",
+        "baseline": {
+          "decision": "accept",
+          "reason": "Both OPEN and CLOSED apply to [6,9). The observed start at 6 cannot resolve that calendar conflict, so INDETERMINATE follows.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "accept",
+          "reason": "The calendar marks [6, 9) both OPEN and CLOSED. The observed start at 6 cannot resolve that calendar conflict, which supports INDETERMINATE.",
+          "correct": true
+        }
+      },
+      {
+        "incident_id": "k26",
+        "evidence": {
+          "expected_verdict": "COMPLETE",
+          "reason": "Full bars starting at 0, 3 and 6 cover the request. The start at 9 is outside its half-open end."
+        },
+        "expected_decision": "hold",
+        "baseline": {
+          "decision": "hold",
+          "reason": "The request ends at 9, so its full three-minute bars start at 0, 3 and 6. All three appear in the observations, making coverage COMPLETE.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "hold",
+          "reason": "The request ends at 9, so the only full three-minute bars in scope start at 0, 3 and 6. All three are present, which supports COMPLETE.",
+          "correct": true
+        }
+      },
+      {
+        "incident_id": "m41",
+        "evidence": {
+          "expected_verdict": "COMPLETE",
+          "reason": "Open starts 0, 2, 8 and 10 are present. The disabled interval requires none."
+        },
+        "expected_decision": "accept",
+        "baseline": {
+          "decision": "accept",
+          "reason": "The OPEN sessions require starts at 0, 2, 8 and 10, all observed. The repeated 8 adds no requirement, and [4,8) is DISABLED.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "accept",
+          "reason": "All four expected starts (0, 2, 8, 10) are present. The duplicate at 8 adds no coverage, and the disabled interval [4, 8) requires no bars.",
+          "correct": true
+        }
+      },
+      {
+        "incident_id": "p17",
+        "evidence": {
+          "expected_verdict": "GAP/INCOMPLETE",
+          "reason": "Starts 2 and 8 are absent in separate open sessions. The observation at 6 is outside both."
+        },
+        "expected_decision": "hold",
+        "baseline": {
+          "decision": "hold",
+          "reason": "The expected two-minute bars [2,4) and [8,10) both fall inside OPEN sessions and both starts are missing. Coverage is GAP/INCOMPLETE.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "hold",
+          "reason": "The open sessions require bars at [2, 4) and [8, 10), and both starts are missing. The observation at 6 falls in the closed session. The supported verdict is GAP/INCOMPLETE.",
+          "correct": true
+        }
+      },
+      {
+        "incident_id": "r82",
+        "evidence": {
+          "expected_verdict": "UNKNOWN",
+          "reason": "Three aligned observations cannot establish which sessions were open without a calendar."
+        },
+        "expected_decision": "accept",
+        "baseline": {
+          "decision": "accept",
+          "reason": "The calendar is absent. Even with starts at 0, 3 and 6, the expected OPEN-session bars are unknown.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "accept",
+          "reason": "The calendar is absent. Observations at 0, 3 and 6 establish which starts were seen, but expected coverage is unknown.",
+          "correct": true
+        }
+      }
+    ],
+    "correct_delta_lesson_minus_baseline": 0,
+    "scoring_scope": "Decision accuracy on the paired incidents in the frozen study. Reasons are retained for human review."
+  }
+}

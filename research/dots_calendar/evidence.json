@@ -1,0 +1,1102 @@
+{
+  "case": "dots-calendar-coverage-v1",
+  "scope": "Offline calendar coverage qualification on synthetic inputs. Git objects and maintained working bytes are identified independently.",
+  "snapshots": {
+    "git_revision": "901d115a2d2bb15801a045fc0356934a84bbc9f3",
+    "native_suite_files": {
+      "mlqahftss/edge_engine/calendar_coverage_contract.py": {
+        "maintained_path": "mlqahftss/edge_engine/calendar_coverage_contract.py",
+        "git_object_id": "56c04ecf9c3c7885cd691c51ccfbabe9894cd3b2",
+        "git_head_sha256": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40",
+        "maintained_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+        "same_after_crlf_normalization": false
+      },
+      "tests/test_calendar_coverage_contract.py": {
+        "maintained_path": "mlqahftss/tests/test_calendar_coverage_contract.py",
+        "git_object_id": "a41e150efd89b554c602214e28ea99fd940cc579",
+        "git_head_sha256": "c75563bfebfc4ebfabab0a0d8e040c3dce56b17d436985b51e6af2ea57c2e254",
+        "maintained_sha256": "c75563bfebfc4ebfabab0a0d8e040c3dce56b17d436985b51e6af2ea57c2e254",
+        "same_after_crlf_normalization": true
+      },
+      "tests/test_f13_timezone_validation.py": {
+        "maintained_path": "mlqahftss/tests/test_f13_timezone_validation.py",
+        "git_object_id": null,
+        "git_head_sha256": null,
+        "maintained_sha256": "f3e1eb57da5f41310686bc9e50cf8f7c46bf565dc9405f65239f0ea0fab15904",
+        "same_after_crlf_normalization": false
+      },
+      "mlqahftss/__init__.py": {
+        "maintained_path": "mlqahftss/__init__.py",
+        "git_object_id": "a2e257a113626a4fac71928961115da13b4b1c79",
+        "git_head_sha256": "74d42a343173ea665460f86c056a2a7e02934b820b4f68f1a9e16ed807f45c3a",
+        "maintained_sha256": "63fe2c33e4d54ac6469b74b37fe2dcd67906f84ba4749fa098cce918e09f404b",
+        "same_after_crlf_normalization": true
+      },
+      "mlqahftss/edge_engine/__init__.py": {
+        "maintained_path": "mlqahftss/edge_engine/__init__.py",
+        "git_object_id": "ee683a3755faeb992b6e708b7488b4cc6ff9191e",
+        "git_head_sha256": "34f7f6bbd1a0d918422fd34b670880a9712ff7d10e0fa24c947b287bf4a2c2db",
+        "maintained_sha256": "cfa8ede0df099145aa72668894cbd4e50f2ff2881e435fe90fba3b842f0e7de4",
+        "same_after_crlf_normalization": true
+      }
+    },
+    "additional_measured_working_files": {
+      "mlqahftss/edge_engine/f13_study_calendar.py": {
+        "bytes": 4055,
+        "sha256": "3f57057143472b601db5b7384768ac2c8740eee83611878ff214fc6c72eed8d9"
+      },
+      "mlqahftss/core/f13/coverage.py": {
+        "bytes": 16251,
+        "sha256": "b91c84dee65bc2e3ae41da35b233a5029acbc54fe4c8055641bb96c946e84a46"
+      }
+    },
+    "trace_files_relative_to_maintained_package": {
+      "edge_engine/calendar_coverage_contract.py": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+      "edge_engine/market_data_contract.py": "c9a5921d0b11bab8ce6b70b535909e218da9d79df931ca4ee64dbcad2741b2f4",
+      "edge_engine/f13_study_calendar.py": "3f57057143472b601db5b7384768ac2c8740eee83611878ff214fc6c72eed8d9"
+    },
+    "role_candidates_sha256": {
+      "seed": "185aaac399508180cfb8dd215788ca62d8d2ec4be101d590fddf1be68eda9a87",
+      "repair": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+      "archived": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40"
+    },
+    "controlled_change": "In the disposable candidate, missing expected open-session bars receive the complete status. The records of the gap still exist."
+  },
+  "native_test_runs": {
+    "captured_utc": "2026-12-11T12:03:20.544077+00:00",
+    "environment": {
+      "platform": "Windows",
+      "python": "3.13.7",
+      "pytest": "9.1.1",
+      "tzdata": "2025.2",
+      "test_process_env": {
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "removed"
+      }
+    },
+    "runs": [
+      {
+        "revision": "git-head",
+        "stage": "positive",
+        "candidate_sha256": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "tests/test_calendar_coverage_contract.py"
+        ],
+        "exit_code": 0,
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_test_ids": []
+      },
+      {
+        "revision": "git-head",
+        "stage": "negative",
+        "candidate_sha256": "4560e2706c733931cb596890e8e2a19cc51cd8036d714f05e69c93c220d86a02",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "tests/test_calendar_coverage_contract.py"
+        ],
+        "exit_code": 1,
+        "passed": 12,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failed_test_ids": [
+          "tests.test_calendar_coverage_contract::test_missing_open_bars_coalesce_into_exact_gap_range"
+        ]
+      },
+      {
+        "revision": "git-head",
+        "stage": "restored",
+        "candidate_sha256": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "tests/test_calendar_coverage_contract.py"
+        ],
+        "exit_code": 0,
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_test_ids": []
+      },
+      {
+        "revision": "maintained",
+        "stage": "positive",
+        "candidate_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "tests/test_calendar_coverage_contract.py",
+          "tests/test_f13_timezone_validation.py"
+        ],
+        "exit_code": 0,
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_test_ids": []
+      },
+      {
+        "revision": "maintained",
+        "stage": "negative",
+        "candidate_sha256": "185aaac399508180cfb8dd215788ca62d8d2ec4be101d590fddf1be68eda9a87",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "tests/test_calendar_coverage_contract.py",
+          "tests/test_f13_timezone_validation.py"
+        ],
+        "exit_code": 1,
+        "passed": 23,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failed_test_ids": [
+          "tests.test_calendar_coverage_contract::test_missing_open_bars_coalesce_into_exact_gap_range"
+        ]
+      },
+      {
+        "revision": "maintained",
+        "stage": "restored",
+        "candidate_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "tests/test_calendar_coverage_contract.py",
+          "tests/test_f13_timezone_validation.py"
+        ],
+        "exit_code": 0,
+        "passed": 24,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failed_test_ids": []
+      },
+      {
+        "revision": "git-head",
+        "stage": "later-regression-probe",
+        "candidate_sha256": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40",
+        "command": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "tests/test_f13_timezone_validation.py"
+        ],
+        "exit_code": 1,
+        "passed": 1,
+        "failed": 10,
+        "errors": 0,
+        "skipped": 0,
+        "failed_test_ids": [
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[1]",
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[True]",
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[UTC]",
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[zone3]",
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[zone4]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[1]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[True]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[UTC]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[zone3]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[zone4]"
+        ]
+      }
+    ]
+  },
+  "source_analysis_mcp": {
+    "captured_utc": "2026-12-11T12:03:49.518421+00:00",
+    "transport": "stdio",
+    "transport_sha256": "14a0e0c6272d656a6ac9ad1a693cfe53eb46dfcdb523f6a9fbf70a4c5c91cf90",
+    "working_bytes_and_head_unchanged_after_run": true,
+    "calls": [
+      {
+        "module": "anti_tsv_codex.synapse_mcp",
+        "module_sha256": "3fc089f7825235b403ce8e69da31418a225018f48beb0db2887ca9a3f8c0abf7",
+        "listed_tools": [
+          "search_source_passages"
+        ],
+        "protocol": "2025-11-25",
+        "observed_server": {
+          "name": "search_source_passages",
+          "version": "0.1.0"
+        },
+        "input_json_sha256": "b82777e865d335d766e8366b30fc6dc5aa493ff3eb459dcc7b1da5cf73cd3af1",
+        "structured_result_sha256": "7148e7a1bf8d725d320f576113872a6825bc597c6569da1d73aef2d0fb89aad8",
+        "subject": "Retrieve passages in the original Git implementation and its original native test.",
+        "result": {
+          "coverage": {
+            "scope": "supplied_source_text_only",
+            "sources_supplied": 2,
+            "passages_indexed": 72,
+            "results_truncated": true,
+            "structural_fallback_paths": [],
+            "oversized_lines_omitted": 0
+          },
+          "hits": [
+            {
+              "path": "mlqahftss/edge_engine/calendar_coverage_contract.py",
+              "start": 350,
+              "end": 354,
+              "source_sha256": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40",
+              "excerpt_sha256": "1c9a109a9d5aff32f6f7b5d3f3d7e5f53a9f11aafd5a64d8e87f71f7015cdb8a"
+            },
+            {
+              "path": "tests/test_calendar_coverage_contract.py",
+              "start": 114,
+              "end": 120,
+              "source_sha256": "c75563bfebfc4ebfabab0a0d8e040c3dce56b17d436985b51e6af2ea57c2e254",
+              "excerpt_sha256": "c74755ddd4b12d4640755f8d9f910864b1baf9fef8cb82256ec0d6303c188539"
+            },
+            {
+              "path": "tests/test_calendar_coverage_contract.py",
+              "start": 78,
+              "end": 86,
+              "source_sha256": "c75563bfebfc4ebfabab0a0d8e040c3dce56b17d436985b51e6af2ea57c2e254",
+              "excerpt_sha256": "05024200163d534128ffb2d21077a0ee84d3a7f223ce465d33650bb754399386"
+            },
+            {
+              "path": "mlqahftss/edge_engine/calendar_coverage_contract.py",
+              "start": 209,
+              "end": 218,
+              "source_sha256": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40",
+              "excerpt_sha256": "71d9ebe7a43b8a524d568c09c5af76383528be8c2f07b3dfc5a4ab4385883914"
+            }
+          ],
+          "all_four_excerpts_verified_against_git_bytes": true
+        }
+      },
+      {
+        "module": "anti_tsv_codex.impact_mcp",
+        "module_sha256": "19a0cdba5aaaa6131ec50bf3db419355666300265b76d8dadf530c74ef346f53",
+        "listed_tools": [
+          "inspect_python_impact"
+        ],
+        "protocol": "2025-11-25",
+        "observed_server": {
+          "name": "inspect_python_impact",
+          "version": "0.1.0"
+        },
+        "input_json_sha256": "c869f93f28e97be861ddbf9238fa40f9f626a3dc1b9f5bd29b71281e511140f9",
+        "structured_result_sha256": "ff584db327ef381cf0352d151822f6b3d036d211c3d2705a5d167a3a693e1579",
+        "subject": "Git selected code and callers",
+        "result": {
+          "status": "partial",
+          "reason": "static_candidates",
+          "target_path": "mlqahftss/edge_engine/calendar_coverage_contract.py",
+          "symbol": "assess_calendar_coverage",
+          "impact_candidates": [],
+          "test_candidates": [
+            {
+              "path": "tests/test_calendar_coverage_contract.py",
+              "evidence": [
+                {
+                  "kind": "import",
+                  "line": 5
+                },
+                {
+                  "kind": "call",
+                  "line": 49
+                },
+                {
+                  "kind": "test_filename"
+                }
+              ]
+            }
+          ],
+          "coverage": {
+            "scope": "supplied_python_text_only",
+            "files_supplied": 2,
+            "files_parsed": 2,
+            "unparsed_paths": [],
+            "candidates_truncated": false
+          }
+        }
+      },
+      {
+        "module": "anti_tsv_codex.impact_mcp",
+        "module_sha256": "19a0cdba5aaaa6131ec50bf3db419355666300265b76d8dadf530c74ef346f53",
+        "listed_tools": [
+          "inspect_python_impact"
+        ],
+        "protocol": "2025-11-25",
+        "observed_server": {
+          "name": "inspect_python_impact",
+          "version": "0.1.0"
+        },
+        "input_json_sha256": "22ac36ad36a59cb3b117110adcacc1efcbcb22c8e57d74ed3ac115f0f9518d26",
+        "structured_result_sha256": "bf10ebdf14294fc364d9df5c3482e5fd08114127c71314b00bcfe6a9421a4687",
+        "subject": "working selected code and callers",
+        "result": {
+          "status": "partial",
+          "reason": "static_candidates",
+          "target_path": "mlqahftss/edge_engine/calendar_coverage_contract.py",
+          "symbol": "assess_calendar_coverage",
+          "impact_candidates": [
+            {
+              "path": "mlqahftss/core/f13/coverage.py",
+              "evidence": [
+                {
+                  "kind": "import",
+                  "line": 11
+                },
+                {
+                  "kind": "call",
+                  "line": 134
+                }
+              ]
+            },
+            {
+              "path": "mlqahftss/edge_engine/f13_study_calendar.py",
+              "evidence": [
+                {
+                  "kind": "import",
+                  "line": 11
+                },
+                {
+                  "kind": "call",
+                  "line": 77
+                }
+              ]
+            }
+          ],
+          "test_candidates": [
+            {
+              "path": "mlqahftss/tests/test_calendar_coverage_contract.py",
+              "evidence": [
+                {
+                  "kind": "import",
+                  "line": 5
+                },
+                {
+                  "kind": "call",
+                  "line": 49
+                },
+                {
+                  "kind": "test_filename"
+                }
+              ]
+            }
+          ],
+          "coverage": {
+            "scope": "supplied_python_text_only",
+            "files_supplied": 4,
+            "files_parsed": 4,
+            "unparsed_paths": [],
+            "candidates_truncated": false
+          }
+        }
+      },
+      {
+        "module": "anti_tsv_codex.handoff_mcp",
+        "module_sha256": "d1255b7d60d1ca08aa3cdb469d3a5f35716c58464aa45db923d3be257f846b53",
+        "listed_tools": [
+          "build_coding_handoff"
+        ],
+        "protocol": "2025-11-25",
+        "observed_server": {
+          "name": "build_coding_handoff",
+          "version": "0.1.0"
+        },
+        "input_json_sha256": "c2123e3412068f245b797667a42e107fcb4f280c902d6c3b34707c56ab482f04",
+        "structured_result_sha256": "c48c1be6c7d28fdb2af665bf06998d4ab42bfe4582b5fea1f644825e2f5e056d",
+        "subject": "Committed versus working snapshot across five explicitly observed paths",
+        "result": {
+          "kind": "advisory_coding_handoff",
+          "workspace_id": "dots-mlqahftss",
+          "basis": "caller_supplied_file_evidence",
+          "previous": {
+            "revision": "901d115a2d2bb15801a045fc0356934a84bbc9f3",
+            "reported_files": 5,
+            "normalized_snapshot_sha256": "759d885317aba4ea40d23e7d0b3e1aada46ec2ac8059b1a83efd2bebb2996178"
+          },
+          "current": {
+            "revision": "working-8ac4bceba5665ced6032",
+            "reported_files": 5,
+            "normalized_snapshot_sha256": "1edb7c0f65dc738a3fb437690a9a2fa507605f4a0e617ddfb25c98de46668680"
+          },
+          "revision_changed": true,
+          "change_counts": {
+            "added": 3,
+            "modified": 1,
+            "removed": 1
+          },
+          "read_freshness_counts": {
+            "stale": 2,
+            "unread": 3
+          },
+          "next_context": [
+            {
+              "path": "mlqahftss/edge_engine/calendar_coverage_contract.py",
+              "change": "modified",
+              "read_freshness": "stale",
+              "advice": "read_current"
+            },
+            {
+              "path": "tests/test_calendar_coverage_contract.py",
+              "change": "removed",
+              "read_freshness": "stale",
+              "advice": "confirm_removal"
+            },
+            {
+              "path": "mlqahftss/core/f13/coverage.py",
+              "change": "added",
+              "read_freshness": "unread",
+              "advice": "read_current"
+            },
+            {
+              "path": "mlqahftss/edge_engine/f13_study_calendar.py",
+              "change": "added",
+              "read_freshness": "unread",
+              "advice": "read_current"
+            },
+            {
+              "path": "mlqahftss/tests/test_calendar_coverage_contract.py",
+              "change": "added",
+              "read_freshness": "unread",
+              "advice": "read_current"
+            }
+          ],
+          "omitted_context_paths": 0
+        },
+        "note": "The old and new test paths have identical file contents by independent digest comparison. Handoff counts describe paths."
+      },
+      {
+        "module": "anti_tsv_codex.structural_mcp",
+        "module_sha256": "a6c7f32f50a142990e1c8bd6858cf4b2af1b45dafd22de71e68e68949ed57564",
+        "listed_tools": [
+          "compare_python_structure"
+        ],
+        "protocol": "2025-11-25",
+        "observed_server": {
+          "name": "compare_python_structure",
+          "version": "0.1.0"
+        },
+        "input_json_sha256": "f23cfe72828cf3febe9b37963fa9b1dacbb87e7122bab42087b56bfdc4ece057",
+        "structured_result_sha256": "179a4c94ad1384a9f5c1c31923a99a7505cc3491b961c49dd05c7617278ab64e",
+        "subject": "Compare observed working code to its Git base; use a clearly labelled comment-only control as the other side.",
+        "result": {
+          "status": "compared",
+          "left_changed": [
+            "assess_calendar_coverage",
+            "convert_source_timestamp"
+          ],
+          "right_changed": [],
+          "overlap": [],
+          "divergent_overlap": [],
+          "related_overlap": [],
+          "module_level": {
+            "left_statements_changed": false,
+            "right_statements_changed": false,
+            "left_layout_changed": false,
+            "right_layout_changed": false,
+            "overlap": false
+          },
+          "truncated": false
+        }
+      }
+    ]
+  },
+  "contract_trace_mcp": {
+    "captured_utc": "2026-12-11T12:03:42.000756+00:00",
+    "field_projection": "Each trace event represents a returned field. These are observations of results at the API boundary.",
+    "transport": "stdio",
+    "protocol": "2025-11-25",
+    "server": {
+      "name": "compare_contract_traces",
+      "version": "0.1.0"
+    },
+    "tool": "compare_contract_traces",
+    "tool_source_sha256": "fbee4ac0a18f1ac6045316ff817ecccaa852611eb75a8d627a8e79e1769fddef",
+    "stdio_source_sha256": "14a0e0c6272d656a6ac9ad1a693cfe53eb46dfcdb523f6a9fbf70a4c5c91cf90",
+    "arguments_sha256": "aedc467f1716e207ef7a563d0d4a8492088e84da030a457eb52d47189c7f85fa",
+    "structured_result_sha256": "8b4ede67fe9cf7cc3a2fac7578a5bc16809989f10abd371fc7426d10a9ca343b",
+    "result_kind": "advisory_contract_parity",
+    "cases": [
+      {
+        "case": "missing-open",
+        "actor": "calendar",
+        "maintained_outcome": "GAP_INCOMPLETE",
+        "control_outcome": "COMPLETE",
+        "comparison": "outcome",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "expected_starts": [
+            "2026-01-01T00:00:00Z",
+            "2026-01-01T00:01:00Z",
+            "2026-01-01T00:02:00Z",
+            "2026-01-01T00:03:00Z",
+            "2026-01-01T00:04:00Z"
+          ],
+          "observed_starts": [
+            "2026-01-01T00:00:00Z",
+            "2026-01-01T00:03:00Z",
+            "2026-01-01T00:04:00Z"
+          ],
+          "gap_ranges": [
+            [
+              "2026-01-01T00:01:00Z",
+              "2026-01-01T00:03:00Z"
+            ]
+          ]
+        }
+      },
+      {
+        "case": "all-open-present",
+        "actor": "calendar",
+        "maintained_outcome": "COMPLETE",
+        "control_outcome": "COMPLETE",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "expected_starts": [
+            "2026-01-01T00:00:00Z",
+            "2026-01-01T00:01:00Z",
+            "2026-01-01T00:02:00Z",
+            "2026-01-01T00:03:00Z",
+            "2026-01-01T00:04:00Z"
+          ],
+          "observed_starts": [
+            "2026-01-01T00:00:00Z",
+            "2026-01-01T00:01:00Z",
+            "2026-01-01T00:02:00Z",
+            "2026-01-01T00:03:00Z",
+            "2026-01-01T00:04:00Z"
+          ],
+          "gap_ranges": []
+        }
+      },
+      {
+        "case": "closed-and-disabled",
+        "actor": "calendar",
+        "maintained_outcome": "COMPLETE",
+        "control_outcome": "COMPLETE",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "expected_starts": [
+            "2026-01-01T00:00:00Z",
+            "2026-01-01T00:01:00Z"
+          ],
+          "observed_starts": [
+            "2026-01-01T00:00:00Z",
+            "2026-01-01T00:01:00Z"
+          ],
+          "gap_ranges": []
+        }
+      },
+      {
+        "case": "calendar-absent",
+        "actor": "calendar",
+        "maintained_outcome": "UNKNOWN",
+        "control_outcome": "UNKNOWN",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "expected_starts": [],
+          "observed_starts": [
+            "2026-01-01T00:00:00Z"
+          ],
+          "gap_ranges": []
+        }
+      },
+      {
+        "case": "ambiguous-wall-time",
+        "actor": "clock",
+        "maintained_outcome": "INDETERMINATE",
+        "control_outcome": "INDETERMINATE",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "utc": null
+        }
+      },
+      {
+        "case": "wall-time-fold-0",
+        "actor": "clock",
+        "maintained_outcome": "VALID",
+        "control_outcome": "VALID",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "utc": "2026-11-01T05:30:00Z"
+        }
+      },
+      {
+        "case": "wall-time-fold-1",
+        "actor": "clock",
+        "maintained_outcome": "VALID",
+        "control_outcome": "VALID",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "utc": "2026-11-01T06:30:00Z"
+        }
+      },
+      {
+        "case": "f13-study-open",
+        "actor": "f13-study-schedule",
+        "maintained_outcome": "KNOWN",
+        "control_outcome": "KNOWN",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "expected_closes": [
+            "2026-01-01T00:01:00Z",
+            "2026-01-01T00:02:00Z",
+            "2026-01-01T00:03:00Z",
+            "2026-01-01T00:04:00Z",
+            "2026-01-01T00:05:00Z"
+          ],
+          "reason": null
+        }
+      },
+      {
+        "case": "f13-study-mixed",
+        "actor": "f13-study-schedule",
+        "maintained_outcome": "KNOWN",
+        "control_outcome": "KNOWN",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "expected_closes": [
+            "2026-01-01T00:01:00Z",
+            "2026-01-01T00:02:00Z"
+          ],
+          "reason": null
+        }
+      },
+      {
+        "case": "f13-study-version-mismatch",
+        "actor": "f13-study-schedule",
+        "maintained_outcome": "UNKNOWN",
+        "control_outcome": "UNKNOWN",
+        "comparison": "match",
+        "first_different_field": null,
+        "observed_fields_matching_in_both": {
+          "expected_closes": [],
+          "reason": "selected calendar is absent or its version differs"
+        }
+      }
+    ]
+  },
+  "recovery_and_attribution_mcp": {
+    "captured_utc": "2026-12-11T12:04:25+00:00",
+    "environment": {
+      "platform": "Windows",
+      "python": "3.13.7",
+      "pytest": "9.1.1",
+      "tzdata": "2025.2"
+    },
+    "native_runs": [
+      {
+        "label": "maintained",
+        "snapshot_sha256": "282e7359bafe91cc16099c4b449ebe25be2bd090bb7fb2b200e4a298ee9ebf95",
+        "argv": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "--noconftest",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "mlqahftss/tests/test_calendar_coverage_contract.py"
+        ],
+        "exit": 0,
+        "passed": 13,
+        "failed": [],
+        "candidate_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805"
+      },
+      {
+        "label": "controlled",
+        "snapshot_sha256": "f666a5e44adde37dacb9c522b221e655b859961faa6547bd872dc41f0144a06f",
+        "argv": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "--noconftest",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "mlqahftss/tests/test_calendar_coverage_contract.py"
+        ],
+        "exit": 1,
+        "passed": 12,
+        "failed": [
+          "test_missing_open_bars_coalesce_into_exact_gap_range"
+        ],
+        "candidate_sha256": "185aaac399508180cfb8dd215788ca62d8d2ec4be101d590fddf1be68eda9a87"
+      },
+      {
+        "label": "recovery-preview-applied-in-disposable-copy",
+        "snapshot_sha256": "282e7359bafe91cc16099c4b449ebe25be2bd090bb7fb2b200e4a298ee9ebf95",
+        "argv": [
+          "python",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "--noconftest",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=result.xml",
+          "mlqahftss/tests/test_calendar_coverage_contract.py"
+        ],
+        "exit": 0,
+        "passed": 13,
+        "failed": [],
+        "candidate_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805"
+      }
+    ],
+    "recovery_result": {
+      "current_digest_mismatch": "refused",
+      "preview_status": "preview",
+      "preview_source_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+      "restored_bytes_match": true
+    },
+    "evidence_attribution_results": [
+      {
+        "label": "maintained",
+        "kind": "advisory_verification_evidence",
+        "basis": "caller_supplied_process_evidence",
+        "command_attribution": "attributed",
+        "scope": "matched",
+        "snapshot": "matched",
+        "outcome": "reported_pass",
+        "reason": "matching_direct_argv",
+        "reported_exit_code": 0
+      },
+      {
+        "label": "control",
+        "kind": "advisory_verification_evidence",
+        "basis": "caller_supplied_process_evidence",
+        "command_attribution": "attributed",
+        "scope": "matched",
+        "snapshot": "matched",
+        "outcome": "reported_failure",
+        "reason": "matching_direct_argv",
+        "reported_exit_code": 1
+      },
+      {
+        "label": "replayed-baseline-receipt-against-control",
+        "kind": "advisory_verification_evidence",
+        "basis": "caller_supplied_process_evidence",
+        "command_attribution": "attributed",
+        "scope": "matched",
+        "snapshot": "stale",
+        "outcome": "unresolved",
+        "reason": "checked_snapshot_is_stale",
+        "reported_exit_code": 0
+      },
+      {
+        "label": "restored",
+        "kind": "advisory_verification_evidence",
+        "basis": "caller_supplied_process_evidence",
+        "command_attribution": "attributed",
+        "scope": "matched",
+        "snapshot": "matched",
+        "outcome": "reported_pass",
+        "reason": "matching_direct_argv",
+        "reported_exit_code": 0
+      }
+    ],
+    "default_portfolio_requirement_probe": {
+      "tool": "open_change",
+      "requested": "dots-calendar-coverage-v1",
+      "advertised_requirements": [
+        "config-observer-parity-v1"
+      ],
+      "response": {
+        "error": "arguments.requirement must be one of config-observer-parity-v1"
+      }
+    },
+    "calls": [
+      {
+        "tool": "preview_python_body_recovery",
+        "process_module": "anti_tsv_codex.recovery_mcp",
+        "protocol": "2025-11-25",
+        "server_file_sha256": "5cdd8fb7503164692fddbda5dab8c7bcb22861a6046963c6f82c201feb0007de",
+        "request_sha256": "e9ddfa2525cd7fe7940cd134ec5c2a287a92f79667f73a922ba4baf3d6188840",
+        "structured_result_sha256": "7e531a42ef3d89911addc99b34b4c15182d5d46bbe071ef50dfae853ca7b5288",
+        "is_error": false
+      },
+      {
+        "tool": "preview_python_body_recovery",
+        "process_module": "anti_tsv_codex.recovery_mcp",
+        "protocol": "2025-11-25",
+        "server_file_sha256": "5cdd8fb7503164692fddbda5dab8c7bcb22861a6046963c6f82c201feb0007de",
+        "request_sha256": "9cdd0923dc901fb7e1ed3f88627aa18b39ffae2a773d59d9b3c1411fb4d3371d",
+        "structured_result_sha256": "bfbfd20434c502372c5bb332cd03b272808cd075347ab38bf82295b838e9f299",
+        "is_error": false
+      },
+      {
+        "tool": "audit_verification_evidence",
+        "process_module": "anti_tsv_codex.evidence_mcp",
+        "protocol": "2025-11-25",
+        "server_file_sha256": "72a83a6a91af55739d3b0187a0a00bbb237dcf2c04a723e9393080d60fe6089c",
+        "request_sha256": "34476ef0b804a006061db7cfdbdd18bf035b8e818a5c402f9a71380301b565bf",
+        "structured_result_sha256": "2e7509b26d9ef86a31d10e0165e39cb234fd3124123461ac0bfda82f7f37346f",
+        "is_error": false
+      },
+      {
+        "tool": "audit_verification_evidence",
+        "process_module": "anti_tsv_codex.evidence_mcp",
+        "protocol": "2025-11-25",
+        "server_file_sha256": "72a83a6a91af55739d3b0187a0a00bbb237dcf2c04a723e9393080d60fe6089c",
+        "request_sha256": "87f4260856f9f687975cf01c459aa003474a2ba6b8b69893d134deedd5092b17",
+        "structured_result_sha256": "1a13d5ce457a2045952137db75a4f1821842ed4e53234b3bf35ae5378e8af082",
+        "is_error": false
+      },
+      {
+        "tool": "audit_verification_evidence",
+        "process_module": "anti_tsv_codex.evidence_mcp",
+        "protocol": "2025-11-25",
+        "server_file_sha256": "72a83a6a91af55739d3b0187a0a00bbb237dcf2c04a723e9393080d60fe6089c",
+        "request_sha256": "0ab77cb0c33d11f645f9772f6b6400f11d7057135552a5d075134bb51044596d",
+        "structured_result_sha256": "4d81f265cb816138492c9a0bad838ae0870cc8d3cfd6d8b26e531996d8715ebb",
+        "is_error": false
+      },
+      {
+        "tool": "audit_verification_evidence",
+        "process_module": "anti_tsv_codex.evidence_mcp",
+        "protocol": "2025-11-25",
+        "server_file_sha256": "72a83a6a91af55739d3b0187a0a00bbb237dcf2c04a723e9393080d60fe6089c",
+        "request_sha256": "34476ef0b804a006061db7cfdbdd18bf035b8e818a5c402f9a71380301b565bf",
+        "structured_result_sha256": "2e7509b26d9ef86a31d10e0165e39cb234fd3124123461ac0bfda82f7f37346f",
+        "is_error": false
+      },
+      {
+        "tool": "open_change",
+        "process_module": "anti_tsv.server",
+        "protocol": "2025-11-25",
+        "server_file_sha256": "37222a72b8f0f71cd003e12d4bd858680ea05a305af47795a083f7b19edbf260",
+        "request_sha256": "7fba75c3435e4ab8040d70107a47141161084464d2b856f4c3a55268cd94f64f",
+        "structured_result_sha256": "a99c0f25e43242f3eb2a8cbc857edce6cbc9706dd7cb17b51804440bfd36dc95",
+        "is_error": true
+      }
+    ]
+  },
+  "role_qualification_mcp": {
+    "captured_utc": "2026-12-11T12:07:11+00:00",
+    "transport": "stdio",
+    "requirement": "dots-calendar-coverage-v1",
+    "examples": {
+      "seed": "185aaac399508180cfb8dd215788ca62d8d2ec4be101d590fddf1be68eda9a87",
+      "repair": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+      "archived": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40"
+    },
+    "requirement_sha256": "392b2a84cd9e6e5146629ff6b644d7782e4e4c57f2765b99e67ee0c2b1ad361e",
+    "suite_sha256": "90fd5d6d521638af51468ea280436fcc1151b2929945f1512711403f3eb57881",
+    "owner_decision": "accept",
+    "accepted_revision": 13,
+    "calls": [
+      {
+        "role": "liaison",
+        "tool": "open_change",
+        "status": "OPEN",
+        "revision": 1,
+        "next_owner": "developer",
+        "response_sha256": "d5442001fd210b144b322db3b889312559c52ecac7847f5f15f43956125bca6a"
+      },
+      {
+        "role": "developer",
+        "tool": "submit_candidate",
+        "status": "SUBMITTED",
+        "revision": 2,
+        "next_owner": "testops",
+        "response_sha256": "526ed7dcc2b64fbb58f958ea6e3a7a1d731f810e3910fd45964dee7ef094251b"
+      },
+      {
+        "role": "testops",
+        "tool": "verify_candidate",
+        "status": "FAILED",
+        "revision": 3,
+        "next_owner": "reviewer",
+        "response_sha256": "af8414f7dcb3da64f6e7a2b560cce9502359aca2029ad2131dc7e51a64c47d19",
+        "candidate_sha256": "414664ce409e66211edfd98c9f5d78cf9375a4d46b267cd4aa03f888c07bfe40",
+        "outcome": "FAIL",
+        "passed": 14,
+        "checks": 24,
+        "failed": [
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[1]",
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[True]",
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[UTC]",
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[zone3]",
+          "tests.test_f13_timezone_validation::test_conversion_rejects_non_string_timezone_without_losing_lineage[zone4]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[1]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[True]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[UTC]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[zone3]",
+          "tests.test_f13_timezone_validation::test_coverage_rejects_non_string_timezone_and_retains_observations[zone4]"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "tool": "review_candidate",
+        "status": "REVIEWED",
+        "revision": 4,
+        "next_owner": "owner",
+        "response_sha256": "47cd4e537837738bc02e0df5d4c91f47e32e5f701c317f16b1fb708be3d35f2d"
+      },
+      {
+        "role": "owner",
+        "tool": "record_disposition",
+        "status": "RETURNED",
+        "revision": 5,
+        "next_owner": "developer",
+        "response_sha256": "963d465691fb39f0d488e2db342990e1c110e66df7211f14de016f9a7bb782e8"
+      },
+      {
+        "role": "developer",
+        "tool": "submit_candidate",
+        "status": "SUBMITTED",
+        "revision": 6,
+        "next_owner": "testops",
+        "response_sha256": "28872b72ea8f5f0deedc5bcdca8a5fcf6be336b635ce07f42e2bf3ea283dcdc1"
+      },
+      {
+        "role": "testops",
+        "tool": "verify_candidate",
+        "status": "FAILED",
+        "revision": 7,
+        "next_owner": "reviewer",
+        "response_sha256": "2d6ceda58c23a480c408969d3e9dc1395d746eec25bd4bbfcb9fb34cb9af904a",
+        "candidate_sha256": "185aaac399508180cfb8dd215788ca62d8d2ec4be101d590fddf1be68eda9a87",
+        "outcome": "FAIL",
+        "passed": 23,
+        "checks": 24,
+        "failed": [
+          "tests.test_calendar_coverage_contract::test_missing_open_bars_coalesce_into_exact_gap_range"
+        ]
+      },
+      {
+        "role": "reviewer",
+        "tool": "review_candidate",
+        "status": "REVIEWED",
+        "revision": 8,
+        "next_owner": "owner",
+        "response_sha256": "1c29912e605651e19b1feabca73bf82416237761a60b8f588ddaff0caca749bb"
+      },
+      {
+        "role": "owner",
+        "tool": "record_disposition",
+        "status": "RETURNED",
+        "revision": 9,
+        "next_owner": "developer",
+        "response_sha256": "920253b789f36e45c93e6cae53e5bf6ddc148f48abc05e486d3ccee31c001c6e"
+      },
+      {
+        "role": "developer",
+        "tool": "submit_candidate",
+        "status": "SUBMITTED",
+        "revision": 10,
+        "next_owner": "testops",
+        "response_sha256": "9e7d172b41b4d2768d8d3d271d12ec255f3a4f37fbd086c3270040d42b05b7ce"
+      },
+      {
+        "role": "testops",
+        "tool": "verify_candidate",
+        "status": "VERIFIED",
+        "revision": 11,
+        "next_owner": "reviewer",
+        "response_sha256": "dd15971c945d24753d94ac1b4164102e3c994d835e4dddea3cee56e452470350",
+        "candidate_sha256": "874f64175c1060a7ed540d4d02d02b06196602d8515fe1b14a466eb4f703e805",
+        "outcome": "PASS",
+        "passed": 24,
+        "checks": 24,
+        "failed": []
+      },
+      {
+        "role": "reviewer",
+        "tool": "review_candidate",
+        "status": "REVIEWED",
+        "revision": 12,
+        "next_owner": "owner",
+        "response_sha256": "ebfc423f0284dfdec82464cabffc840ac400c9b92236e2349097d8b398a1cffd"
+      },
+      {
+        "role": "owner",
+        "tool": "record_disposition",
+        "status": "ACCEPTED",
+        "revision": 13,
+        "next_owner": null,
+        "response_sha256": "b1ed2ca5114f76b9a8c56e1b734eb51ae3d020eb7b3a173f50cf4215210147a2"
+      },
+      {
+        "role": "developer",
+        "tool": "read_change",
+        "status": "ACCEPTED",
+        "revision": 13,
+        "next_owner": null,
+        "response_sha256": "b1ed2ca5114f76b9a8c56e1b734eb51ae3d020eb7b3a173f50cf4215210147a2"
+      },
+      {
+        "role": "reviewer",
+        "tool": "read_revision",
+        "status": "FAILED",
+        "revision": 3,
+        "next_owner": "reviewer",
+        "response_sha256": "af8414f7dcb3da64f6e7a2b560cce9502359aca2029ad2131dc7e51a64c47d19"
+      },
+      {
+        "role": "reviewer",
+        "tool": "read_revision",
+        "status": "FAILED",
+        "revision": 7,
+        "next_owner": "reviewer",
+        "response_sha256": "2d6ceda58c23a480c408969d3e9dc1395d746eec25bd4bbfcb9fb34cb9af904a"
+      }
+    ]
+  }
+}

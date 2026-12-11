@@ -59,21 +59,26 @@ def is_identity(value):
 
 
 class StdioPeer:
-    def __init__(self, db, role):
+    def __init__(self, db, role, *, profile=None):
+        """An application may supply its trusted local verifier and rehearsal suite."""
         self.db = db
         self.role = role
+        self.profile = profile
         self.identity = {"name": f"anti-tsv-{role}", "version": "0.1.0"}
         self.legacy_version = None
         self.ready = False
         self.call_times = deque()
         if role not in ROLES:
             raise ValueError("Unknown workflow role")
-        service = rehearsal if role in REHEARSAL_ROLES else change
+        if role in REHEARSAL_ROLES:
+            service, catalog = rehearsal, rehearsal.TOOL_CATALOG
+        else:
+            service, catalog = change, change.tool_catalog(profile)
         self.dispatch = service.dispatch
         self.tools = {
             name: {"name": name, "description": description, "inputSchema": schema,
                    "outputSchema": {"type": "object"}}
-            for name, (allowed, description, schema) in sorted(service.TOOL_CATALOG.items())
+            for name, (allowed, description, schema) in sorted(catalog.items())
             if allows(allowed, role)
         }
 
@@ -92,7 +97,7 @@ class StdioPeer:
         self.call_times.append(now)
         try:
             validate(args, self.tools[name]["inputSchema"])
-            result = self.dispatch(self.db, self.role, name, args)
+            result = self.dispatch(self.db, self.role, name, args, profile=self.profile)
         except ValueError as error:
             return tool_result({"error": str(error)}, True)
         except (sqlite3.Error, OSError):
