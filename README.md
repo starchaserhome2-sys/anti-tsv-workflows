@@ -28,6 +28,8 @@ With a retained journal, a reader can inspect any earlier revision, including th
 
 My *Simulate Learning* research starts with the product of a digital enterprise, identifies the employees who deliver it and models the decisions and handoffs in their work. The table above is the software-development application. The package also makes one question about learning experimentally testable. A TestOps facilitator freezes a lesson from an accepted repair. Two fresh assessors review the same five new incidents. Only one receives the lesson. They commit their decisions before the scorer reveals the comparison. One incident permits interleaving between **different** configuration changes, which tests whether an assessor overgeneralizes the original failure. [Research and attribution](research/simulate-learning.md) · [Rehearsal method and results](research/rehearsal.md)
 
+**First paired result.** Two fresh Codex model sessions each made six successful MCP calls and scored **5/5**. Both identified the permissible interleaving and caught the payload and rollback defects. The lesson added **zero correct decisions** in this pair. The baseline already reached the fixture's accuracy ceiling. [Read the ten judgments and scorecard](research/rehearsal/codex-trial.json)
+
 ## Use the bundle
 
 | Capability | MCP surface | Agent guidance |

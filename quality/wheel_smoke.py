@@ -37,6 +37,16 @@ def main():
         expected = sorted(p.name for p in (root / "skills").iterdir() if p.is_dir())
         if skills != expected or not skills:
             raise RuntimeError("Installed distribution omitted a skill")
+        for name in skills:
+            shipped = (skill_root / name / "SKILL.md").read_bytes()
+            if shipped != (root / "skills" / name / "SKILL.md").read_bytes():
+                raise RuntimeError(f"Installed instructions differ for {name}")
+        config_script = skill_root.parent / "hosts" / "config.py"
+        for host in ("codex", "antigravity", "hermes"):
+            fragment = run(str(config_script), host, "liaison", "--db",
+                           str(scratch / "dossier.sqlite"), output=True)
+            if "tsv_liaison" not in fragment:
+                raise RuntimeError(f"Missing installed server entry for {host}")
         # A copy prevents unittest discovery from placing the source checkout on sys.path.
         test = scratch / "test_composition.py"
         test.write_bytes((root / "tests" / test.name).read_bytes())

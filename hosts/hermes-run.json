@@ -1,0 +1,91 @@
+{
+  "case_id": "native",
+  "protocol": "host-negotiated stdio",
+  "client": "Hermes Agent registry",
+  "timeline": [
+    {
+      "revision": 1,
+      "role": "liaison",
+      "tool": "open_change",
+      "status": "OPEN",
+      "next_owner": "developer"
+    },
+    {
+      "revision": 2,
+      "role": "developer",
+      "tool": "submit_candidate",
+      "status": "SUBMITTED",
+      "next_owner": "testops"
+    },
+    {
+      "revision": 3,
+      "role": "testops",
+      "tool": "verify_candidate",
+      "status": "FAILED",
+      "next_owner": "reviewer",
+      "acceptance_passed": 1,
+      "trace_matches": 1,
+      "divergent": [
+        "accepted-two",
+        "reject-first",
+        "commit-fault-one",
+        "commit-fault-after-write",
+        "isolated-validation"
+      ],
+      "candidate_sha256": "e401621f8d1653b6f0ca9520bd11eb186f1c7e4e128d2caaa1acd471d7262119",
+      "verifier_sha256": "6096f433b17a75276a7d246f6b0dbdfdad1afea5bbda3d0179fe73478eeaecea"
+    },
+    {
+      "revision": 4,
+      "role": "reviewer",
+      "tool": "review_candidate",
+      "status": "REVIEWED",
+      "next_owner": "owner"
+    },
+    {
+      "revision": 5,
+      "role": "owner",
+      "tool": "record_disposition",
+      "status": "RETURNED",
+      "next_owner": "developer"
+    },
+    {
+      "revision": 6,
+      "role": "developer",
+      "tool": "submit_candidate",
+      "status": "SUBMITTED",
+      "next_owner": "testops"
+    },
+    {
+      "revision": 7,
+      "role": "testops",
+      "tool": "verify_candidate",
+      "status": "VERIFIED",
+      "next_owner": "reviewer",
+      "acceptance_passed": 7,
+      "trace_matches": 6,
+      "divergent": [],
+      "candidate_sha256": "8483330824d0926a9767d9941b6b06d14206cd25eb9273924f0c2f27a5e9fc99",
+      "verifier_sha256": "6096f433b17a75276a7d246f6b0dbdfdad1afea5bbda3d0179fe73478eeaecea"
+    },
+    {
+      "revision": 8,
+      "role": "reviewer",
+      "tool": "review_candidate",
+      "status": "REVIEWED",
+      "next_owner": "owner"
+    },
+    {
+      "revision": 9,
+      "role": "owner",
+      "tool": "record_disposition",
+      "status": "ACCEPTED",
+      "next_owner": null
+    }
+  ],
+  "fresh_session_status": "ACCEPTED",
+  "fresh_session_revision": 9,
+  "dossier_sha256": "14dbf24420bf2e623802b4454d2a589c9b6168971ce680edc9f5a3668c6ea16d",
+  "host_version": "Hermes Agent 0.21.4 (836b5f82)",
+  "run_date": "2026-12-11"
+}

@@ -1,0 +1,22 @@
+{
+  "host_version": "1.5.29",
+  "surface": "Antigravity CLI ACP",
+  "acp_version": 1,
+  "stop_reason": "end_turn",
+  "case_id": "native",
+  "revision": 1,
+  "role": "liaison",
+  "action": "open_change",
+  "status": "OPEN",
+  "next_owner": "developer",
+  "requirement_sha256": "dc395c8cfa8dc88253c29e4af3668cebf9b14ed4b7d8a97214316907bf0111de",
+  "readback": {
+    "host": "codex-cli 0.177.0-alpha.2.1",
+    "role": "developer",
+    "tool": "read_change",
+    "snapshot_fields_matched": 14,
+    "history_total": 1,
+    "revision": 1
+  },
+  "run_date": "2026-12-11"
+}
