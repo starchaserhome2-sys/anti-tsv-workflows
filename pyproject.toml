@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anti-tsv-workflows"
+version = "0.1.0"
+description = "Role-separated software change delivery over MCP"
+authors = [{name = "Ntshembho Mhlongo"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+anti-tsv-change = "anti_tsv.server:main"
+anti-tsv-demo = "anti_tsv.demo:main"
+anti-tsv-hook = "anti_tsv.hooks:main"
+
+[tool.setuptools]
+packages = ["anti_tsv"]
+
+[tool.setuptools.package-data]
+anti_tsv = ["fixtures/config_parity/*.py", "fixtures/config_parity/*.md"]
+
+[tool.setuptools.data-files]
+"share/anti-tsv-workflows/skills/tsv-engineering-handoff" = ["skills/tsv-engineering-handoff/SKILL.md"]
+"share/anti-tsv-workflows/skills/tsv-repair-qualification" = ["skills/tsv-repair-qualification/SKILL.md"]
+"share/anti-tsv-workflows/skills/tsv-incident-rehearsal" = ["skills/tsv-incident-rehearsal/SKILL.md"]
+"share/anti-tsv-workflows/hooks" = ["hooks/README.md"]

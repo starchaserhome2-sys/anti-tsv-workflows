@@ -1,0 +1,21 @@
+name: Verify workflow bundle
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.10'}
+          - {os: windows-latest, python: '3.13'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python quality/fitness.py --json
+      - run: python -m pip wheel --no-deps --wheel-dir dist .
+      - run: python quality/wheel_smoke.py dist

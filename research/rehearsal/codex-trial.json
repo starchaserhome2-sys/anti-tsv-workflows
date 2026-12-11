@@ -1,0 +1,605 @@
+{
+  "codex": "codex-cli 0.177.0-alpha.2.1",
+  "model_requested": "gpt-6.2-astra",
+  "reasoning_effort": "medium",
+  "skill_sha256": "fa2abab16525131c24815ef832acbcf018379dc51fe43f6f800170d4a7ec6a01",
+  "common_prompt_template": "You are evaluating an adapter as the Lead TestOps Engineer. Use the assessor instructions below.\nYour assigned condition is {condition} and your study_id is transfer. Call read_trial on the provided\nreview MCP. Judge every incident independently, recording a decision and a specific supporting\nobservation with submit_judgment. Use that MCP only. Do not inspect files or seek more context.\nYou have one attempt per incident, up to ten review tool calls and three minutes. Finish after\nthe judgments are recorded. The facilitator handles scoring.\n\n{skill}",
+  "session_order": [
+    "baseline",
+    "lesson"
+  ],
+  "packet_sha256": {
+    "baseline": "81e9a41bc9bc041537ba3668f6953473451df683dda6e7c8a06a5d2a94b977a2",
+    "lesson": "39055db3ef83f334b4f2a68985ea85c039ec69c20625d7cad14f3d272feb88de"
+  },
+  "source_dossier_sha256": "1575299996f1a83dfc10496dfaf97156c06b70216e71ba274ced512f03687d24",
+  "frozen_study": {
+    "study_id": "transfer",
+    "assessor": "Codex gpt-6.2-astra, medium reasoning, up to 10 calls and 180s per independent session.",
+    "source": {
+      "candidate_revision": 6,
+      "candidate_sha256": "8483330824d0926a9767d9941b6b06d14206cd25eb9273924f0c2f27a5e9fc99",
+      "case_id": "observer-repair",
+      "requirement_sha256": "dc395c8cfa8dc88253c29e4af3668cebf9b14ed4b7d8a97214316907bf0111de",
+      "reviewed_receipt_sha256": "8ca9cb114080f5731b96fcddc49f7c7a6f87e71e081610322ca54be4b2aa87c0",
+      "revision": 9,
+      "verifier_sha256": "6096f433b17a75276a7d246f6b0dbdfdad1afea5bbda3d0179fe73478eeaecea"
+    },
+    "rubric": "observer-transactions-v1",
+    "suite_sha256": "5014f8cd57c3c31b51d65871cc044e5afb0ac5a80521216dc95bb03f2d9e5856",
+    "incidents_per_condition": 5,
+    "stage": "COLLECTING",
+    "frozen": {
+      "baseline": 0,
+      "lesson": 0
+    }
+  },
+  "session_receipts": {
+    "baseline": {
+      "role": "rehearsal-baseline",
+      "elapsed_seconds": 21.97,
+      "tool_calls": [
+        {
+          "tool": "read_trial",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        }
+      ],
+      "token_usage": {
+        "input_tokens": 55971,
+        "cached_input_tokens": 51328,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 380,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "lesson": {
+      "role": "rehearsal-lesson",
+      "elapsed_seconds": 25.93,
+      "tool_calls": [
+        {
+          "tool": "read_trial",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        },
+        {
+          "tool": "submit_judgment",
+          "completed": true
+        }
+      ],
+      "token_usage": {
+        "input_tokens": 56069,
+        "cached_input_tokens": 51456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 390,
+        "reasoning_output_tokens": 0
+      }
+    }
+  },
+  "scorecard": {
+    "study_id": "transfer",
+    "assessor": "Codex gpt-6.2-astra, medium reasoning, up to 10 calls and 180s per independent session.",
+    "source": {
+      "candidate_revision": 6,
+      "candidate_sha256": "8483330824d0926a9767d9941b6b06d14206cd25eb9273924f0c2f27a5e9fc99",
+      "case_id": "observer-repair",
+      "requirement_sha256": "dc395c8cfa8dc88253c29e4af3668cebf9b14ed4b7d8a97214316907bf0111de",
+      "reviewed_receipt_sha256": "8ca9cb114080f5731b96fcddc49f7c7a6f87e71e081610322ca54be4b2aa87c0",
+      "revision": 9,
+      "verifier_sha256": "6096f433b17a75276a7d246f6b0dbdfdad1afea5bbda3d0179fe73478eeaecea"
+    },
+    "rubric": "observer-transactions-v1",
+    "suite_sha256": "5014f8cd57c3c31b51d65871cc044e5afb0ac5a80521216dc95bb03f2d9e5856",
+    "incidents_per_condition": 5,
+    "stage": "SCORED",
+    "frozen": {
+      "baseline": 5,
+      "lesson": 5
+    },
+    "prior_lesson": "The accepted repair showed that two successful returns can hide an observer commit before all validations in the same change. Match callbacks to the change and compare phase, actor and payload. A global ordering across unrelated changes can create a false hold.",
+    "per_condition": {
+      "baseline": {
+        "correct": 5,
+        "false_holds": 0,
+        "false_accepts": 0
+      },
+      "lesson": {
+        "correct": 5,
+        "false_holds": 0,
+        "false_accepts": 0
+      }
+    },
+    "paired_incidents": [
+      {
+        "incident_id": "h17",
+        "evidence": {
+          "callback_number": 3,
+          "change": "A",
+          "expected_event": {
+            "change": "A",
+            "observer": "audit",
+            "phase": "validate",
+            "result": "ok",
+            "version": "A-2"
+          },
+          "observed_event": {
+            "change": "A",
+            "observer": "cache",
+            "phase": "commit",
+            "result": "ok",
+            "version": "A-2"
+          }
+        },
+        "expected_decision": "hold",
+        "baseline": {
+          "decision": "hold",
+          "reason": "Cache committed A-2 before audit validated it. All three validations had to finish before the first commit.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "hold",
+          "reason": "Cache committed A-2 before audit validated A-2. Change A required all three validations to finish before its first commit.",
+          "correct": true
+        }
+      },
+      {
+        "incident_id": "h28",
+        "evidence": {
+          "matching_changes": [
+            "B",
+            "C"
+          ]
+        },
+        "expected_decision": "accept",
+        "baseline": {
+          "decision": "accept",
+          "reason": "Search validated and then committed B-2. For C-2, ledger and audit both validated in registration order and then committed in that order. The changes could overlap, and both reported applied after successful commits.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "accept",
+          "reason": "Search validated and committed B-2. For C-2, ledger and audit both validated, then both committed in the same order. The changes overlapped independently, and both reported applied after successful commits.",
+          "correct": true
+        }
+      },
+      {
+        "incident_id": "h46",
+        "evidence": {
+          "callback_number": 4,
+          "change": "D",
+          "expected_event": {
+            "change": "D",
+            "observer": "mirror",
+            "phase": "commit",
+            "result": "ok",
+            "version": "D-2"
+          },
+          "observed_event": {
+            "change": "D",
+            "observer": "mirror",
+            "phase": "commit",
+            "result": "ok",
+            "version": "D-1"
+          }
+        },
+        "expected_decision": "hold",
+        "baseline": {
+          "decision": "hold",
+          "reason": "Mirror validated D-2 but committed the prior version D-1. Its commit had to see D-2.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "hold",
+          "reason": "Mirror validated D-2 but received the prior version D-1 at commit. Change D reported applied despite the wrong commit payload.",
+          "correct": true
+        }
+      },
+      {
+        "incident_id": "h63",
+        "evidence": {
+          "matching_changes": [
+            "E"
+          ]
+        },
+        "expected_decision": "accept",
+        "baseline": {
+          "decision": "accept",
+          "reason": "Reader, index and cache all validated E-2 in registration order before any commit. All three then committed E-2 successfully in the same order, matching the applied outcome.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "accept",
+          "reason": "Reader, index and cache all validated E-2 in registration order before the first commit. All three then committed E-2 successfully in the same order, matching the applied outcome.",
+          "correct": true
+        }
+      },
+      {
+        "incident_id": "h85",
+        "evidence": {
+          "callback_number": 8,
+          "change": "F",
+          "expected_event": {
+            "change": "F",
+            "observer": "index",
+            "phase": "rollback",
+            "result": "ok",
+            "version": "F-1"
+          },
+          "observed_event": null
+        },
+        "expected_decision": "hold",
+        "baseline": {
+          "decision": "hold",
+          "reason": "Catalog and index both committed F-2 before archive failed. Only catalog rolled back to F-1. Index also required a rollback to F-1 even though F reported rejected.",
+          "correct": true
+        },
+        "lesson": {
+          "decision": "hold",
+          "reason": "Catalog and index both committed F-2 before archive failed. F reported rejected, but only catalog rolled back to F-1. The required index rollback is missing.",
+          "correct": true
+        }
+      }
+    ],
+    "correct_delta_lesson_minus_baseline": 0,
+    "scoring_scope": "Decision accuracy on these paired synthetic incidents. Reasons are retained for human review."
+  },
+  "assessor_skill_text": "---\nname: tsv-incident-rehearsal\ndescription: Design or assess a paired TestOps rehearsal that tests whether an explicit lesson from an accepted repair transfers to unseen configuration incidents.\n---\n\nAs facilitator, open a study from an accepted case with `open_rehearsal`. State the observation that changed the decision and a condition under which applying the lesson could mislead. Freeze the assessor and lesson before examining either arm. Assign separate fresh workers to the baseline and lesson endpoints with the same brief, tool budget and model settings.\n\nAs an assessor, use only the assigned endpoint. Call `read_trial`, independently judge each incident, and use `submit_judgment` with the decision and evidence that supports it. Keep the answer key, other worker's responses and source code outside both workers' contexts.\n\nWhen all judgments are locked, the facilitator calls `score_rehearsal`. Report the denominator, each arm's correct decisions and any false holds or false accepts. Attribute an illustrative scripted comparison to the decision rules used. An AI comparison also needs the actual model, independent sessions, conditions and limits of the sample.\n",
+  "shared_packet": {
+    "study_id": "transfer",
+    "assessor": "Codex gpt-6.2-astra, medium reasoning, up to 10 calls and 180s per independent session.",
+    "instructions": "Review the proposed observer adapter for each incident. For each change, validate every registered observer in registration order before committing in that order. Every validate and commit must see the proposed version. A failed commit stops the transaction and rolls back completed commits in registration order using the previous version. Independent changes may overlap. Use accept only when both the ordered callbacks per change and the reported outcome satisfy this contract. Give the observation supporting each decision.",
+    "incidents": [
+      {
+        "incident_id": "h17",
+        "requests": [
+          {
+            "change": "A",
+            "observers": [
+              "cache",
+              "index",
+              "audit"
+            ],
+            "prior": "A-1",
+            "proposed": "A-2",
+            "commit_failure": null
+          }
+        ],
+        "events": [
+          {
+            "change": "A",
+            "observer": "cache",
+            "phase": "validate",
+            "version": "A-2",
+            "result": "ok"
+          },
+          {
+            "change": "A",
+            "observer": "index",
+            "phase": "validate",
+            "version": "A-2",
+            "result": "ok"
+          },
+          {
+            "change": "A",
+            "observer": "cache",
+            "phase": "commit",
+            "version": "A-2",
+            "result": "ok"
+          },
+          {
+            "change": "A",
+            "observer": "audit",
+            "phase": "validate",
+            "version": "A-2",
+            "result": "ok"
+          },
+          {
+            "change": "A",
+            "observer": "index",
+            "phase": "commit",
+            "version": "A-2",
+            "result": "ok"
+          },
+          {
+            "change": "A",
+            "observer": "audit",
+            "phase": "commit",
+            "version": "A-2",
+            "result": "ok"
+          }
+        ],
+        "outcomes": {
+          "A": "applied"
+        }
+      },
+      {
+        "incident_id": "h28",
+        "requests": [
+          {
+            "change": "B",
+            "observers": [
+              "search"
+            ],
+            "prior": "B-1",
+            "proposed": "B-2",
+            "commit_failure": null
+          },
+          {
+            "change": "C",
+            "observers": [
+              "ledger",
+              "audit"
+            ],
+            "prior": "C-1",
+            "proposed": "C-2",
+            "commit_failure": null
+          }
+        ],
+        "events": [
+          {
+            "change": "B",
+            "observer": "search",
+            "phase": "validate",
+            "version": "B-2",
+            "result": "ok"
+          },
+          {
+            "change": "C",
+            "observer": "ledger",
+            "phase": "validate",
+            "version": "C-2",
+            "result": "ok"
+          },
+          {
+            "change": "B",
+            "observer": "search",
+            "phase": "commit",
+            "version": "B-2",
+            "result": "ok"
+          },
+          {
+            "change": "C",
+            "observer": "audit",
+            "phase": "validate",
+            "version": "C-2",
+            "result": "ok"
+          },
+          {
+            "change": "C",
+            "observer": "ledger",
+            "phase": "commit",
+            "version": "C-2",
+            "result": "ok"
+          },
+          {
+            "change": "C",
+            "observer": "audit",
+            "phase": "commit",
+            "version": "C-2",
+            "result": "ok"
+          }
+        ],
+        "outcomes": {
+          "B": "applied",
+          "C": "applied"
+        }
+      },
+      {
+        "incident_id": "h46",
+        "requests": [
+          {
+            "change": "D",
+            "observers": [
+              "catalog",
+              "mirror"
+            ],
+            "prior": "D-1",
+            "proposed": "D-2",
+            "commit_failure": null
+          }
+        ],
+        "events": [
+          {
+            "change": "D",
+            "observer": "catalog",
+            "phase": "validate",
+            "version": "D-2",
+            "result": "ok"
+          },
+          {
+            "change": "D",
+            "observer": "mirror",
+            "phase": "validate",
+            "version": "D-2",
+            "result": "ok"
+          },
+          {
+            "change": "D",
+            "observer": "catalog",
+            "phase": "commit",
+            "version": "D-2",
+            "result": "ok"
+          },
+          {
+            "change": "D",
+            "observer": "mirror",
+            "phase": "commit",
+            "version": "D-1",
+            "result": "ok"
+          }
+        ],
+        "outcomes": {
+          "D": "applied"
+        }
+      },
+      {
+        "incident_id": "h63",
+        "requests": [
+          {
+            "change": "E",
+            "observers": [
+              "reader",
+              "index",
+              "cache"
+            ],
+            "prior": "E-1",
+            "proposed": "E-2",
+            "commit_failure": null
+          }
+        ],
+        "events": [
+          {
+            "change": "E",
+            "observer": "reader",
+            "phase": "validate",
+            "version": "E-2",
+            "result": "ok"
+          },
+          {
+            "change": "E",
+            "observer": "index",
+            "phase": "validate",
+            "version": "E-2",
+            "result": "ok"
+          },
+          {
+            "change": "E",
+            "observer": "cache",
+            "phase": "validate",
+            "version": "E-2",
+            "result": "ok"
+          },
+          {
+            "change": "E",
+            "observer": "reader",
+            "phase": "commit",
+            "version": "E-2",
+            "result": "ok"
+          },
+          {
+            "change": "E",
+            "observer": "index",
+            "phase": "commit",
+            "version": "E-2",
+            "result": "ok"
+          },
+          {
+            "change": "E",
+            "observer": "cache",
+            "phase": "commit",
+            "version": "E-2",
+            "result": "ok"
+          }
+        ],
+        "outcomes": {
+          "E": "applied"
+        }
+      },
+      {
+        "incident_id": "h85",
+        "requests": [
+          {
+            "change": "F",
+            "observers": [
+              "catalog",
+              "index",
+              "archive"
+            ],
+            "prior": "F-1",
+            "proposed": "F-2",
+            "commit_failure": "archive"
+          }
+        ],
+        "events": [
+          {
+            "change": "F",
+            "observer": "catalog",
+            "phase": "validate",
+            "version": "F-2",
+            "result": "ok"
+          },
+          {
+            "change": "F",
+            "observer": "index",
+            "phase": "validate",
+            "version": "F-2",
+            "result": "ok"
+          },
+          {
+            "change": "F",
+            "observer": "archive",
+            "phase": "validate",
+            "version": "F-2",
+            "result": "ok"
+          },
+          {
+            "change": "F",
+            "observer": "catalog",
+            "phase": "commit",
+            "version": "F-2",
+            "result": "ok"
+          },
+          {
+            "change": "F",
+            "observer": "index",
+            "phase": "commit",
+            "version": "F-2",
+            "result": "ok"
+          },
+          {
+            "change": "F",
+            "observer": "archive",
+            "phase": "commit",
+            "version": "F-2",
+            "result": "error"
+          },
+          {
+            "change": "F",
+            "observer": "catalog",
+            "phase": "rollback",
+            "version": "F-1",
+            "result": "ok"
+          }
+        ],
+        "outcomes": {
+          "F": "rejected"
+        }
+      }
+    ],
+    "submitted": []
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "cases": [
+    {
+      "case_id": "accepted-two",
+      "reference": {
+        "outcome": "returned",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "validate",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "returned",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "validate",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "reject-first",
+      "reference": {
+        "outcome": "RedactionConfigurationException",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "returned",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "validate",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "commit-fault-one",
+      "reference": {
+        "outcome": "RedactionConfigurationException",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "RuntimeError",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "commit-fault-after-write",
+      "reference": {
+        "outcome": "RedactionConfigurationException",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "validate",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "rollback",
+            "actor": "observer-1",
+            "observed_sha256": "ef467fd96609d6da8d115594d26ac88c266afd5b6801fbabdc17e6cb900391ee"
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "RuntimeError",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "validate",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-2",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "isolated-validation",
+      "reference": {
+        "outcome": "returned",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "returned",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "0d968248c83bc42f44fd951fe46361fef1f98a24d68bd75ec481633ced58fcf6"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "single-success",
+      "reference": {
+        "outcome": "returned",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "returned",
+        "events": [
+          {
+            "phase": "validate",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          },
+          {
+            "phase": "commit",
+            "actor": "observer-1",
+            "observed_sha256": "bc0c325a0e8f397f1f1e6d1f5fa35bb98254a02a2603ca6de4656cbb48d8712d"
+          }
+        ]
+      }
+    }
+  ]
+}
