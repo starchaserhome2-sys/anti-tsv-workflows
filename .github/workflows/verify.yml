@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
+      - name: Run the catalogue rollout lab and compare the employer report
+        run: python quality/verify_employer_lab.py
       - run: python quality/fitness.py --json
       - run: python -m pip wheel --no-deps --wheel-dir dist .
       - run: python quality/wheel_smoke.py dist

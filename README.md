@@ -4,7 +4,13 @@
 
 A configuration service and its test fake both returned success. The fake had already committed the first observer's change before the second observer finished validating. If the second observer rejected the change, the two implementations left different histories. This repository turns that defect from my Six Vessel (TSV) project into a working example of how AI employees can hand off engineering work, qualify a repair and test a lesson on a new incident.
 
-**Run the review in one minute.** From a clone with Python 3.10 or later:
+**Try the employer lab.** A catalogue search test passes, a writer vetoes an index change, and the next SKU disappears from search. Run the failing application, try repairing it, or inspect a completed run. The lab covers every tool exposed by the eight role endpoints. [Test codebase and quick start](employer_lab/README.md) · [Worked results](employer_lab/SAMPLE_RUN.md)
+
+```sh
+python -m employer_lab
+```
+
+**Replay just the original nine-step review.** From a clone with Python 3.10 or later:
 
 ```sh
 python -m anti_tsv.demo
