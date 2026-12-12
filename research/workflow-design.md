@@ -17,6 +17,8 @@ flowchart LR
 
 ## Decisions in the public implementation
 
+The [Codex app-server driver](../hosts/check_codex.py) exercises the five repair roles with scripted inputs. At the final handoff a facilitator can open a study from the accepted repair. Two fresh Codex reviewers, configured for GPT-6.2 Astra in the published studies, then receive their own review packets and submit decisions. [Model settings and judgments](README.md)
+
 | Design question | Implementation and trade-off |
 | --- | --- |
 | What travels through MCP? | Identifiers, candidate hashes, outcomes, differences and a bounded history. A custom candidate is qualified with the local TestOps CLI before its digest is used over MCP. That CLI executes trusted Python with the local operator's permissions. |

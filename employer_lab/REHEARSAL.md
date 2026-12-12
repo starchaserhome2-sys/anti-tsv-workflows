@@ -16,4 +16,4 @@ The [rehearsal driver](rehearsal.py) opens a study against the accepted `rollout
 
 The editable score-sheet specimen then demonstrates the measurement problem. A reviewer can read the sheet's grading key and overwrite the original 2/5 with 5/5. Against the real MCP, the driver attempts an early reveal after nine responses, attempts to read the other arm, and attempts to replace a decision after grading. Each request returns a refusal. Reopening the scorecard retrieves the original frozen judgments.
 
-These decisions come from deterministic example programs. The [paired Codex study](../research/rehearsal.md) used actual model sessions and measured 5/5 in both arms.
+These decisions come from deterministic example programs. The [TSV study](../research/rehearsal.md) ran two fresh Codex sessions configured for GPT-6.2 Astra. Each scored 5/5.

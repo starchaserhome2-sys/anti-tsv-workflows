@@ -26,4 +26,4 @@ Run `python quality/fitness.py --json` for gate-level evidence. A failed gate ex
 | Independent acceptance and recovery | The composition test asserts the known failing and passing results, the handoff recipient at every transition, revision 9 after restart, and a score that remains sealed until judgments are complete. |
 | Portable distribution | Build with `python -m pip wheel --no-deps --wheel-dir dist .`. Run `python quality/wheel_smoke.py dist` to install without an index, exercise both workflows, inspect bundled skills, and generate hook configuration for each host. |
 
-The observed 1/7 versus 7/7 acceptance results and 1/6 versus 6/6 trace matches compare two candidate implementations. The separately recorded [paired assessor trial](../research/rehearsal.md) asks whether one lesson changes AI decisions on the same five fresh incidents.
+The observed 1/7 versus 7/7 acceptance results and 1/6 versus 6/6 trace matches compare two candidate implementations. The [Codex studies with GPT-6.2 Astra](../research/README.md) ask whether a written lesson changes decisions on new incidents. Their session records come from separate model runs.

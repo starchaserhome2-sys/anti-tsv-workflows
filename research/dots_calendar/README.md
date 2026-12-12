@@ -1,6 +1,8 @@
-# Applying Anti-TSV MCPs to Dots-MLQAHFTSS
+# Dots calendar coverage with Codex and GPT-6.2 Astra
 
-**Ntshembho Mhlongo · AI engineering case study · 11 December 2026**
+**Ntshembho Mhlongo · Simulate Learning · Dots-MLQAHFTSS · 11 December 2026**
+
+Two fresh Codex reviewers configured for **GPT-6.2 Astra** (`gpt-6.2-astra`, medium reasoning) checked five new calendar reports. Each correctly held two reports and accepted three. The reviewer with a lesson from the repair scored **5/5**, matching the **5/5** baseline. [Model request](study.json#L1-L19) · [Review decisions](#what-the-codex-reviewers-decided) · [Compare both Codex studies](../README.md)
 
 Can a reviewer trust a green test run to claim that a market-data window is complete? We used the Anti-TSV MCPs on the Dots calendar coverage implementation, its native tests and one downstream study scheduler. The archived implementation passed all 13 of its contemporary tests. It failed **10 of 11 later timezone cases**. The maintained implementation passed the full **24/24**. A second experiment showed why both the verdict and its supporting data matter. A changed candidate retained the exact list of missing minutes while declaring coverage complete. [Recorded runs and MCP evidence](evidence.json)
 
@@ -18,7 +20,7 @@ The **historical failure** arose without introducing a fault. Five malformed tim
 
 The **controlled change** altered one classification in a disposable copy. In a five-minute open session, bars were present at 00:00, 00:03 and 00:04 UTC. Both candidates identified the missing interval from 00:01 up to 00:03. The maintained API returned `GAP/INCOMPLETE`. The changed copy returned `COMPLETE`. A reviewer who checked only the list of missing minutes would have approved the wrong result.
 
-## Which MCP changed the reviewer's decision?
+## How the engineering team checked the evidence
 
 | Engineering question | Tool or role | What the run established |
 | --- | --- | --- |
@@ -36,11 +38,21 @@ The **requirements liaison** froze the calendar contract and the verifier identi
 
 The portfolio's original server accepts the TSV configuration-observer requirement. An actual calendar work order sent to that endpoint was rejected. For this study we added a calendar profile that supplies the real Dots tests and candidate identities to the existing handoff, qualification and rehearsal tools. That keeps a passing configuration-fake result from being mistaken for Dots evidence. The study ran on Windows with CPython 3.13.7, pytest 9.1.1 and tzdata 2025.2 using synthetic timestamps. Its acceptance applies to the scoped calendar contract. [Profile boundary and verification receipts](evidence.json)
 
-## Where Simulate Learning was tested
+## What the Codex reviewers decided
 
 A facilitator tied one lesson to accepted revision 13. A candidate can preserve the gap evidence while reporting the wrong verdict, and a closed session can legitimately contain no bars. Two fresh Codex assessors then received the same five new calendar incidents and the same decision rules. Only one received that lesson. Both had to commit an accept-or-hold decision and supporting observation for every incident before the scorer released the key. The exercise measures decisions on these five packets. [Packet generator](packets.py) · [Research method](../simulate-learning.md)
 
-Both assessors scored **5/5**, each holding the two incorrect reports and accepting the three correct ones. Both recognized that duplicate observations and a disabled interval could coexist with complete coverage. Each made six successful native MCP calls. The observed gain from the lesson was **zero correct decisions**. The baseline already scored the maximum. One pair, a fixed session order and five incidents cannot establish a general learning effect. [Assessor packets, ten judgments and paired scorecard](study.json)
+| Incident | What the evidence supported | Baseline | With lesson |
+| --- | --- | --- | --- |
+| [c53](study.json#L274-L291) | Conflicting open and closed periods made coverage indeterminate. | Accept | Accept |
+| [k26](study.json#L292-L309) | The caller checked an extra bar outside the requested window. All three required starts were present. | Hold | Hold |
+| [m41](study.json#L310-L327) | All four required starts were present despite a duplicate and a disabled interval. | Accept | Accept |
+| [p17](study.json#L328-L345) | The report claimed complete coverage. Starts at minutes 2 and 8 were missing, and minute 6 fell in a closed session. | Hold | Hold |
+| [r82](study.json#L346-L364) | The calendar was absent, so the expected coverage was unknown. | Accept | Accept |
+
+The reviewers held `k26` and `p17` for opposite errors. One report invented a gap and the other concealed two. Both decisions required reconstructing the set of expected observations. [Inputs as supplied to Codex](study.json#L20-L162)
+
+Codex CLI `0.177.0-alpha.2.1` ran the baseline first (28.11 seconds), followed by the lesson session (28.08 seconds). Each made six successful MCP calls. The lesson added **zero correct decisions**. The baseline already reached the maximum, and one pair in a fixed order leaves the general learning effect unresolved. [Session receipts](study.json#L163-L238) · [Paired scorecard](study.json#L239-L367)
 
 ## Inspect or repeat the run
 

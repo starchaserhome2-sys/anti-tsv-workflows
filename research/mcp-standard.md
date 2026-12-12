@@ -1,10 +1,10 @@
-# Which parts of an MCP workflow travel between clients?
+# How Codex reviewers exchange evidence through MCP
 
-**Research date — 11 December 2026.** A client can run the same workflow when it can discover the server's tools, supply their typed inputs and interpret their results. Resuming that workflow in a fresh process adds a separate requirement. The application must be able to recover its progress. This chapter defines how to test both claims.
+**Research date — 11 December 2026.** In the two Codex studies, each reviewer needed to read an incident packet and submit judgments. The facilitator had to retrieve those decisions from a separate process. MCP carried the tool calls, and a SQLite journal held the case between sessions. The protocol checks below cover discovery, invocation and recovery. [Codex reviewer studies](README.md) · [Role and journal design](workflow-design.md)
 
 ## Protocol baseline
 
-The current published revision is **`2026-07-28`**. The maintainers tagged the stable release on 28 July 2026. Their 11 November announcement targets 30 March 2027 for the next revision. The `draft` pages track work in progress. [Versioning](https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning) · [Release tag](https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28) · [Release schedule](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/)
+The workflow targets revision **`2026-07-28`** and supports the earlier stdio initialization exchange. [Versioning](https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning) · [Release tag](https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28)
 
 The current base protocol uses JSON-RPC 2.0 and stateless requests. Each request declares its protocol revision and client capabilities in `_meta`. A server must implement `server/discover` and return its supported versions, capabilities and identity. A client may call it up front or start with a versioned request. Both local stdio and Streamable HTTP are standard transports. This portfolio targets local stdio first. [Dated specification](https://modelcontextprotocol.io/specification/2026-07-28) · [Changes from 2025-11-25](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 
@@ -38,4 +38,4 @@ For a resumable implementation, store the workflow version, input digests, compl
 
 Use one public fixture with an expected result. Record the package commit, client version and surface, transport, protocol revision, actual tool call and fixture result. For a skill or hook claim, also record the named skill that loaded or the event and observable effect. An Inspector run supplies an independent protocol check. A native-client row requires a run through that named client. [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector)
 
-The [native client matrix](../hosts/README.md) records which surface exercised each operation. In particular, the Codex app-server RPC, a model-driven Codex CLI session, the Hermes registry and the Antigravity SDK harness each establish different behavior. The [paired Codex study](rehearsal.md) records the decisions that the actual assessor models made.
+The Codex app-server check ran nine scripted transitions, then recovered revision 9 through a second session. The two reviewer studies requested GPT-6.2 Astra through Codex CLI and recorded the reviewers' calls to `read_trial` and `submit_judgment`. These records let a reader trace the infrastructure checks and the model decisions independently. [Scripted Codex run](../hosts/codex-run.json) · [Model sessions](README.md#model-and-run-records) · [Historical client checks](../hosts/compatibility.md)

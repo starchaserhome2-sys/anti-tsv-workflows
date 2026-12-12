@@ -1,43 +1,63 @@
-# Connect a workflow role to an MCP host
+# Run the Six Vessel workflow in Codex
 
-Install from a checkout with `python -m pip install .` in the interpreter you want the host to launch. From the repository root, print a configuration fragment for **one employee's** session. Each fragment embeds the absolute interpreter and journal paths, so it also works when the host starts in another directory.
+Run the five-role repair through the Codex app-server, or inspect two studies that ask whether a lesson from an accepted repair helps Codex reviewers judge unfamiliar incidents.
+
+## Check the MCP handoffs
+
+From the repository root, use a Python 3.10+ virtual environment with `codex` on your PATH.
+
+```sh
+python -m pip install .
+python hosts/check_codex.py
+```
+
+The [driver](check_codex.py) starts a temporary Codex profile and calls the app-server directly. Python selects each tool and supplies the review decisions. TestOps executes the verifier. A second app-server reads the accepted case from the same temporary SQLite journal. This check uses **zero model turns**.
+
+Compare the printed JSON with the [recorded Codex run](codex-run.json) from 11 December 2026 on Windows with CLI `0.177.0-alpha.2.1`. The first candidate passed 1/7 checks and matched 1/6 traces at revision 3. The repair passed 7/7 and matched 6/6 at revision 7. Look for `fresh_session_revision` equal to `9` and `fresh_session_status` equal to `ACCEPTED`.
+
+## Inspect the GPT-6.2 Astra reviewer studies
+
+Both studies requested **GPT-6.2 Astra** (`gpt-6.2-astra`) at medium reasoning effort through Codex CLI `0.177.0-alpha.2.1`. In each study, one fresh session received the baseline packet and a second received the same incidents plus the lesson. Each session called `read_trial` once and `submit_judgment` five times.
+
+| Review task | Baseline | With lesson | MCP calls and judgments |
+| --- | ---: | ---: | --- |
+| [Six Vessel observer callbacks](../research/rehearsal.md) | 5/5 | 5/5 | [TSV scorecard](../research/rehearsal/codex-trial.json) |
+| [Dots calendar coverage](../research/dots_calendar/README.md) | 5/5 | 5/5 | [Dots scorecard](../research/dots_calendar/study.json) |
+
+Both baselines reached the maximum score. The observed gain was zero in each pair. Inspect `model_requested`, `session_receipts` and `scorecard` in each record.
+
+To repeat the TSV study, use a signed-in Codex CLI with access to the requested model and choose a new output filename. The runner provisions both sessions and their MCP endpoints automatically. The Dots study also requires the [matching Dots checkout and tests](../research/dots_calendar/README.md).
+
+```sh
+python research/rehearsal/run_codex.py --model gpt-6.2-astra --output my-trial.json
+```
+
+## Give one Codex worker a role
+
+For an interactive session, generate a TOML entry for the requirements liaison. The generator prints the absolute interpreter and database paths.
 
 ```sh
 python hosts/config.py codex liaison --db qualification.sqlite
-python hosts/config.py antigravity testops --db qualification.sqlite
-python hosts/config.py hermes developer --db qualification.sqlite
 ```
+
+Merge the printed entry into a trusted project's `.codex/config.toml` or your profile's `config.toml`. Copy the three directories under [skills](../skills/) into the project's `.agents/skills/`. Start a fresh Codex CLI session and check `/mcp` for `tsv_liaison`. [Codex MCP setup](https://developers.openai.com/codex/mcp/) · [Codex skills](https://developers.openai.com/codex/skills/)
+
+Try this first handoff in a fresh journal.
+
+> Use $tsv-engineering-handoff as the requirements liaison. Call open_change for case_id observer-repair with operation_id commission. Use the requirement from the skill. Report the approved edit, the acceptance criteria, the revision and the next owner.
+
+The liaison should return an open case at revision 1 assigned to the developer. Generate a `developer` entry against the same journal for the next worker. Ask that worker to call `read_change` on `observer-repair` before submitting a candidate.
+
+| Role argument for `hosts/config.py` | Codex skill | Responsibility |
+| --- | --- | --- |
+| `liaison`, `developer` | `$tsv-engineering-handoff` | Issue the work order and submit the exact candidate. |
+| `testops`, `reviewer`, `owner` | `$tsv-repair-qualification` | Run checks, review the receipt and decide whether to accept. |
+| `rehearsal`, `rehearsal-baseline`, `rehearsal-lesson` | `$tsv-incident-rehearsal` | Open and score the study through the facilitator. Give each assessor its own session and assigned endpoint. |
+
+Keep the same absolute journal path across workers. The server fixes the role at launch. Operators with direct access to the journal and interpreter are trusted. The generator replaces hyphens with underscores in server names, for example `tsv_rehearsal_baseline`.
+
+A separate Codex probe loaded the handoff skill. Its temporary project had untrusted hooks, so both the assigned and off-case writes reached the journal. [Skill and hook evidence](employee-guidance.md) · [Optional case assignment](../hooks/README.md)
 
 With a wheel-only install, locate the interpreter's data directory with `python -c "import sysconfig; print(sysconfig.get_path('data'))"`. The installed guidance, host configuration generator and skills are under `share/anti-tsv-workflows/` beneath that directory. Run the installed `hosts/config.py` using that interpreter.
 
-Use the same journal path for the five repair employees and the rehearsal facilitator. Use a separate session for each blind assessor. An endpoint is a local process launched with a fixed role. Anyone with operating-system access to that journal and interpreter is a trusted operator.
-
-| Host | Where to merge the printed server entry | How the agent addresses the tool |
-| --- | --- | --- |
-| Codex | `.codex/config.toml` in a trusted project, or the profile's `config.toml`. Start a fresh session. | The agent sees names such as `mcp__tsv_liaison__open_change`. The app-server API takes `server="tsv_liaison"` and `tool="open_change"`. [OpenAI MCP guide](https://developers.openai.com/codex/mcp/) |
-| Google Antigravity CLI | `.agents/mcp_config.json` in the workspace, under `mcpServers`. The interactive `/mcp` panel shows connection status and tools. | Eager mode exposes `mcp_tsv_liaison_open_change`. The lazy wrapper uses `call_mcp_tool` with the server, tool and arguments. [Google MCP guide](https://antigravity.google/docs/mcp/) |
-| Nous Hermes Agent | The profile's `config.yaml`, under `mcp_servers`. Try `hermes mcp test tsv_developer`. | Hermes registered `mcp__tsv_developer__read_change` in the tested version. [Nous MCP guide](https://hermesagent.com/docs/user-guide/features/mcp) |
-
-Choose `liaison`, `developer`, `testops`, `reviewer` or `owner` for repair qualification. Use `rehearsal` to open or score a study, and `rehearsal-baseline` or `rehearsal-lesson` for an assessor. The config generator turns hyphens into underscores in host names, for example `tsv_rehearsal_baseline`.
-
-## Load the role instructions and hooks
-
-Copy the three subdirectories in [skills](../skills/) into the worker project's `.agents/skills/` directory. For example, in a fresh Codex liaison session invoke `$tsv-engineering-handoff` and supply the case ID. Antigravity CLI exposes `/tsv-engineering-handoff` after startup or `/skills reload`. In a trusted Git project Hermes exposes the same slash command. Its profile can also point `skills.external_dirs` at this checkout's `skills/` directory. Use `tsv-repair-qualification` for review and `tsv-incident-rehearsal` for a study. [Codex skills](https://developers.openai.com/codex/skills/) / [Antigravity skills](https://antigravity.google/docs/skills/) / [Hermes skills](https://hermesagent.com/docs/user-guide/features/skills)
-
-The [observed skill-loading and hook-trust results](employee-guidance.md) show which instructions the tested Codex and Hermes workers actually received.
-
-The [case-assignment hook setup](../hooks/README.md) generates host-specific pre- and post-tool commands. A worker assigned `observer-repair` should receive a denial when it tries to write a different case. Only an allowed call with a host correlation ID produces the corresponding audit receipt.
-
-## Client evidence
-
-These runs used Windows on 11 December 2026. The stdio server implements per-request metadata for `2026-07-28` and the legacy initialize exchange for `2025-11-25` and `2025-06-18`. [Protocol contract tests](../tests/test_protocol.py) / [MCP versioning](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning)
-
-| Client and surface | Evidence on this machine |
-| --- | --- |
-| Codex CLI `0.177.0-alpha.2.1`, app-server | A deterministic driver opened five native endpoint connections and called all nine transitions. At revision 3 the seed passed 1/7 checks and matched 1/6 traces. At revision 7 the correction passed 7/7 and matched 6/6. A second app-server and ephemeral thread read the identical accepted dossier at revision 9. [Driver](check_codex.py) / [Recorded run](codex-run.json) |
-| Codex CLI `0.177.0-alpha.2.1`, model sessions | Two separate assessor sessions used the rehearsal endpoints. Each read its packet and submitted five judgments. The study records its model, skill input and outcomes. [Paired assessor run](../research/rehearsal/codex-trial.json) |
-| Hermes Agent `0.21.4` at upstream `836b5f82`, Python runtime used by the CLI | Its discovery and registered tool-dispatch functions completed all nine repair transitions across five endpoints. The seed produced 1/7 and 1/6, and the corrected candidate produced 7/7 and 6/6. After shutting down all connections, a fresh developer connection read the accepted dossier at revision 9 with the same SHA-256 as Codex. The driver calls Hermes' registry directly. [Driver](check_hermes.py) / [Recorded run](hermes-run.json) |
-| Google Antigravity SDK `0.1.24`, native local harness | A scripted loopback model selected the advertised eager tool twice. SDK pre/post callbacks invoked the generated case-assignment commands. The off-case request wrote zero events. The allowed request opened the assigned case, named the developer and produced one correlated audit receipt. The SDK probe adapts typed callbacks to the command payload and uses actual host call IDs. [Driver](check_antigravity.py) / [Google SDK MCP](https://antigravity.google/docs/sdk/mcp/) / [Google SDK hooks](https://antigravity.google/docs/sdk/lifecycle/) |
-| Google Antigravity CLI `1.5.29`, ACP v1 model turn | The CLI accepted a local stdio server in an isolated ACP session, completed a model turn and wrote exactly one liaison `open_change` event. An independently started Codex app-server then called `read_change` through its developer endpoint against that same journal. All 14 snapshot fields matched and the single event named the liaison. CLI hook-file loading remains unverified. An earlier print-mode attempt on `1.1.24` timed out. [Driver](check_antigravity_cli.py) / [Recorded run](antigravity-cli-run.json) / [Google ACP guide](https://antigravity.google/docs/ide/extensions/acp/) |
-
-To repeat the Codex run, use the Python environment with the workflow installed and run `python hosts/check_codex.py`. For Hermes, run `hosts/check_hermes.py` with Hermes Agent's own Python interpreter, passing the absolute path to the workflow Python as the sole argument. To reproduce the Antigravity CLI to Codex handoff using the CLI's configured model access, run `python hosts/check_antigravity_cli.py --codex-readback` with the workflow environment active and `agy` on PATH. For the separate Antigravity SDK probe, install `google-antigravity==0.1.24` in a separate virtual environment and use that environment to run `hosts/check_antigravity.py`, again passing the workflow Python path. Each driver allocates temporary local state. SDK and Hermes dependencies are needed only for their respective native checks.
+[Historical compatibility checks for other clients](compatibility.md) · [MCP protocol checks](../tests/test_protocol.py)

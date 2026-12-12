@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "anti-tsv-workflows"
 version = "0.1.0"
-description = "Role-separated software change delivery over MCP"
+description = "Software repair and paired reviewer studies with Codex and MCP"
 authors = [{name = "Ntshembho Mhlongo"}]
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,4 +27,4 @@ anti_tsv = ["fixtures/config_parity/*.py", "fixtures/config_parity/*.md"]
 "share/anti-tsv-workflows/skills/tsv-repair-qualification" = ["skills/tsv-repair-qualification/SKILL.md"]
 "share/anti-tsv-workflows/skills/tsv-incident-rehearsal" = ["skills/tsv-incident-rehearsal/SKILL.md"]
 "share/anti-tsv-workflows/hooks" = ["hooks/README.md"]
-"share/anti-tsv-workflows/hosts" = ["hosts/config.py", "hosts/README.md"]
+"share/anti-tsv-workflows/hosts" = ["hosts/config.py", "hosts/README.md", "hosts/employee-guidance.md", "hosts/compatibility.md"]
