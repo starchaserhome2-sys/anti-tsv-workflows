@@ -1,16 +1,26 @@
-# Simulate Learning in a software-development enterprise
+# Simulate Learning · How I model a software engineering role
 
-Ntshembho Mhlongo's unpublished paper *Simulate Learning: A Novel Paradigm for Augmenting Entrepreneurship and Employee Role Fulfillment in Digital Enterprises Through Artificial Intelligence and Software Automation* starts with an enterprise and its product. Who produces it? What does each employee know, what decision do they own, what do they deliver, and whose work depends on that delivery? The companion manifesto combines business-process and software-process modelling. The author's original case was a FinTech software-development firm. [1, 2]
+How could I learn to work across the roles of a software company while developing projects on my own? I started by modelling the decisions people make. For each role I ask what the person needs to know, what they can authorise and what the next person needs from them.
+
+I developed this approach in my unpublished paper, *Simulate Learning: A Novel Paradigm for Augmenting Entrepreneurship and Employee Role Fulfillment in Digital Enterprises Through Artificial Intelligence and Software Automation*. My original case was a financial technology company that develops software. The accompanying manifesto connects its business processes to the work of individual employees. [1, 2]
+
+## Adapting a model to a job
+
+Much of my AI engineering focuses on customisable, open-weight models. I want to start with a model that performs poorly on a particular job and find out how much of the gap I can close by codifying a specialist’s process. The specialist decides which recommendations to act on.
+
+Consider a tester reviewing a report that says five minutes of price data are complete. A useful assistant needs the trading schedule, the expected frequency of observations and the records themselves. It should identify missing minutes, check the report’s conclusion and show the tester where the two disagree. A developer receiving the finding needs the exact version, a reproducible example and the expected outcome.
+
+In The Six Vessel, I am designing a workspace around those handoffs. Through Anti-TSV, I am extracting reusable tools from that design. The [Codex demonstration](../README.md#run-the-workflow) shows how to pass an assignment between roles and keep the evidence available across sessions. The [open-weight experiment](README.md#testing-an-open-weight-model) is a separate research proposal.
 
 ## Applying the framework in Codex
 
-The two software review studies apply this framework to a TestOps employee. A scripted workflow establishes what happened during a repair. A facilitator turns that experience into a written lesson. Fresh Codex sessions configured for **GPT-6.2 Astra** then make decisions about new incidents with or without the lesson. The experiment measures whether the additional context changes those decisions. [Study design, model records and findings](README.md)
+The two software review studies focus on a test engineer deciding whether a change meets its requirements. A scripted workflow establishes what happened during a repair. A facilitator turns that experience into a written lesson. Fresh Codex sessions configured for **GPT-6.2 Astra** then make decisions about new incidents with or without the lesson. The experiment measures whether the additional context changes those decisions. [Study design, model records and findings](README.md)
 
 ## From a job description to executable work
 
-A Lead TestOps Engineer in TSV can commission a repair, challenge the evidence and pass a finding to another employee. In this extraction the employee receives a candidate configuration fake. One actual discrepancy is visible on the second callback. The reference validates observer 2. The faulty fake commits observer 1. Both calls can later report success. Checking the final return value alone would qualify the wrong candidate. [Trace observations and replay](../cases/change-review/README.md)
+In the public TSV example, a tester needs to know whether a test double behaves like the configuration service it stands in for. The first difference appears on the second callback. The reference service asks a second component to validate the change. The faulty double has already applied the change to the first component. Both runs can report success, so a reviewer needs the order of events to spot the defect. [Trace observations and replay](../cases/change-review/README.md)
 
-The software represents the employee's decision with a named case, a frozen requirement, an independent verifier and a receipt. A reviewer can inspect the specific evidence and give a reason. A change owner can return the work. The named recipient resumes at the recorded revision in a different process. The design makes it possible to inspect which decisions an AI worker was entitled to make and which evidence supported its handoff. [Executable role workflow](workflow-design.md)
+The workflow records the requirement, the code under review and the results of the independent checks. The reviewer gives a reason for the recommendation. If the change owner returns the repair, the developer can reopen the case at the recorded revision in a fresh process. [Executable role workflow](workflow-design.md)
 
 ## Testing transfer
 

@@ -1,8 +1,12 @@
-# Simulate Learning · Codex studies with GPT-6.2 Astra
+# Simulate Learning · Can a repair lesson improve the next review?
 
 **Ntshembho Mhlongo** · Independent applied AI research · 11 December 2026
 
-Can a lesson from a verified software repair help a fresh Codex reviewer decide whether to accept the next change? I tested this question in two settings. One involved the order of callbacks in The Six Vessel (TSV). The other involved missing observations in a Dots market-data calendar. [Research framework and authorship](simulate-learning.md)
+I want to make an open-weight model useful at an enterprise task it struggles to perform on its own. My approach is to codify a specialist’s work in rules, tools and examples, then test whether the model makes better decisions on unfamiliar cases. [Research framework and authorship](simulate-learning.md)
+
+I built the Codex MCP tools to demonstrate how The Six Vessel and Anti-TSV could support that work. The two studies below isolate one part of the idea. Once both reviewers have the same tools and decision rules, does giving one of them a written lesson improve its decisions?
+
+**Result in brief.** The reviewers answered all ten cases correctly with the lesson and all ten without it. A perfect baseline leaves no room to measure an accuracy gain. [What I would test next with an open-weight model](#testing-an-open-weight-model)
 
 ## What the reviewers decided
 
@@ -50,6 +54,22 @@ Each session had a 180-second timeout and a maximum of ten review calls. All fou
 ## What remains open
 
 Each study used one session per condition, ran the baseline first and exposed the condition name to its reviewer. The small, purpose-built sets leave the size of any learning effect unresolved. A stronger follow-up would use fresh, harder cases, repeat each condition and vary the order. The intervention here was a written lesson in the reviewer's context. Model weights stayed fixed.
+
+## Testing an open-weight model
+
+**Proposed experiment.** I would start with a model that misses a specific requirement in a pilot task, such as recognising that a closed market explains a gap in price records. The goal is to help an analyst decide whether to trust the data. The analyst retains responsibility for acting on the result.
+
+| Comparison | What changes | What it tests |
+| --- | --- | --- |
+| Baseline | Give the model the task, trading schedule, expected frequency, price records and a standard answer format. | Can the model reach the right decision unaided? |
+| Codified workflow | Add the specialist’s decision rules and a tool for checking expected observations. Keep the model weights fixed. | Does the workflow help the same model distinguish missing data from a scheduled closure? |
+| Lesson transfer | Add a worked example from a separate repair. Keep the rules and tools unchanged. | Does the example improve decisions on unfamiliar cases? |
+
+I would select the model and the task on pilot data, then set aside fresh cases for evaluation. Each condition would use the same model version, case set and scoring rules. I would vary the order across repeated runs and commit to an answer key before scoring.
+
+I would measure **incorrect approvals** among faulty reports and **unnecessary rejections** among valid reports. A system that rejects every report can avoid approving faulty data while wasting an analyst’s time. I would also record how often the model asks for help, how long a review takes and what it costs.
+
+These comparisons test the effect of changing the workflow around the model. A separate fine-tuning experiment could change the model weights while holding the workflow constant. Neither the proposed open-weight study nor a weight update formed part of the reported Codex runs.
 
 ## Reproduce a study
 
