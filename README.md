@@ -4,9 +4,17 @@
 
 **The tests passed. Which version of the code did they check?** In one experiment, I presented a passing result from a working program as evidence for a faulty copy. The verifier flagged the mismatch and left the decision open. [See the calendar experiment](research/dots_calendar/README.md)
 
-I am developing **The Six Vessel (TSV)** as a workspace where AI assistants can help investigate bugs, propose repairs and gather evidence for a human reviewer. **Anti-TSV** turns parts of that design into reusable tools. I built these [Model Context Protocol (MCP) tools for Codex](hosts/README.md) to demonstrate the approach on real software defects.
+I am developing **The Six Vessel (TSV)** as a workspace where AI assistants can help investigate bugs, propose repairs and gather evidence for a human reviewer. **Anti-TSV** turns parts of that design into reusable tools. I directed the AI-assisted implementation of these [Model Context Protocol (MCP) tools for Codex](hosts/README.md) so another engineer could inspect the approach on a real defect.
 
 My broader goal is to adapt **open-weight models** to enterprise tasks they initially handle poorly. I start by codifying how a specialist works. What information would they need? Which checks must pass? When should they ask a person to decide? The [Simulate Learning research](research/simulate-learning.md) connects those questions to the tools in this repository.
+
+## From developer tools to evaluation
+
+The handoff below answers a narrow question. Can software stop a reviewer from accepting evidence for the wrong revision? My next question was whether giving an AI agent access to that support changes what it can deliver.
+
+In [Benchline](https://ntshembho-mhlongo.stunningcalf2.chatgpt.site/#chapter-13), I designed six environments and twelve assignments around a fictional lending service. A [recorded Nemotron Ultra attempt](https://ntshembho-mhlongo.stunningcalf2.chatgpt.site/#lab-events/orchestration-ultra-l3-01-f/6) shows why the distinction matters. Public checks passed twice on the original files, then the model edited the queue. Verification of the edit was unavailable. None of the fifteen hosted attempts produced a submitted repair, so I have no evidence of an advantage for The Six Vessel.
+
+[Try my five-gate review](https://ntshembho-mhlongo.stunningcalf2.chatgpt.site/#lab-gates) · [Read the session transcript](https://github.com/starchaserhome2-sys/ai-engineering-research/blob/main/sessions/orchestration-ultra-l3-01-f.md) · [Explore the research collection](https://github.com/starchaserhome2-sys/ai-engineering-research)
 
 ## Run the workflow
 
