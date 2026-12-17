@@ -4,9 +4,17 @@
 
 **The tests passed. Which version of the code did they check?** In one experiment, I presented a passing result from a working program as evidence for a faulty copy. The verifier flagged the mismatch and left the decision open. [See the calendar experiment](research/dots_calendar/README.md)
 
-I am developing **The Six Vessel (TSV)** as a workspace where AI assistants can help investigate bugs, propose repairs and gather evidence for a human reviewer. **Anti-TSV** turns parts of that design into reusable tools. I directed the AI-assisted implementation of these [Model Context Protocol (MCP) tools for Codex](hosts/README.md) so another engineer could inspect the approach on a real defect.
+I designed [The Six Vessel (TSV)](https://github.com/starchaserhome2-sys/ai-engineering-research/blob/main/guides/six-vessel.md) to explore how an agent should plan, act and recover from failure. I wanted to test one part of that design in tools I already used. **Could a new reviewer recover the original requirement and check exactly which code passed?**
 
-My broader goal is to adapt **open-weight models** to enterprise tasks they initially handle poorly. I start by codifying how a specialist works. What information would they need? Which checks must pass? When should they ask a person to decide? The [Simulate Learning research](research/simulate-learning.md) connects those questions to the tools in this repository.
+I directed the AI-assisted implementation of [Python tools for Codex](hosts/README.md) using the Model Context Protocol (MCP). Five simulated engineering roles share a SQLite journal. The [review logic](anti_tsv/change.py) checks the requirement, revision, test suite and code fingerprint before accepting a result. This is one working part of my [agentic development method](https://github.com/starchaserhome2-sys/ai-engineering-research/blob/main/guides/lifecycle.md).
+
+## Inspect a failure in two minutes
+
+1. Open the [catalogue exercise](employer_lab/SAMPLE_RUN.md). The first search finds an existing lamp. In a separate rejection test, the software writes a new product to one index and searches another. The new product disappears from search.
+2. Compare the [original configuration defect](anti_tsv/fixtures/config_parity/UPSTREAM.md) with the [scripted workflow](anti_tsv/demo.py). The faulty test double applies a change while another component can still reject it.
+3. Read the [review tests](tests/test_change.py). A replacement needs fresh evidence, even if the previous version passed.
+
+I explore how people might practise these responsibilities in [Simulate Learning](research/simulate-learning.md). The [review studies](#codex-studies-with-gpt-62-astra) below ask a narrower question about AI reviewers.
 
 ## From developer tools to evaluation
 
@@ -32,7 +40,7 @@ The example comes from a defect in TSV. A configuration service must wait for ev
 | Behaviour matched the reference | 1/6 scenarios | 6/6 scenarios |
 | Decision | Return for repair | Accept at revision 9 |
 
-The [scripted demo](anti_tsv/demo.py) submits both implementations through five roles. An independent verifier runs the tests. A fresh process then retrieves the accepted decision from SQLite. The scores above compare two implementations. The [Codex studies](#codex-studies-with-gpt-62-astra) measure how accurately AI reviewers judge new cases.
+The [scripted demo](anti_tsv/demo.py) submits both implementations through five roles. An independent verifier runs the tests. A fresh process then retrieves the accepted decision from SQLite. The script supplies both implementations without a model turn. The result verifies the workflow on this case. It establishes no gain in AI coding performance. The [Codex studies](#codex-studies-with-gpt-62-astra) measure how accurately AI reviewers judge new cases.
 
 **Try a repair yourself.** Run `python -m employer_lab` to investigate a catalogue update where the search test passes but the next product disappears. The lab exercises eight roles and includes an editable repair. [Assignment](employer_lab/README.md) · [Worked results](employer_lab/SAMPLE_RUN.md)
 
@@ -74,7 +82,7 @@ python -m pip install .
 python hosts/check_codex.py
 ```
 
-**Run a fresh pair of Codex reviewers.** This command starts two model sessions. It requires a signed-in Codex CLI with access to the requested model and a new output filename. [Experiment procedure](research/rehearsal.md)
+**Optional model study.** This command starts two model sessions. It requires a signed-in Codex CLI with access to the requested model and a new output filename. [Experiment procedure](research/rehearsal.md)
 
 ```sh
 python research/rehearsal/run_codex.py --model gpt-6.2-astra --output my-trial.json
@@ -102,6 +110,6 @@ The first command compares two review rules over the archived observations. The 
 
 ## Authorship and scope
 
-I wrote *Simulate Learning*, defined the requirements and chose the acceptance criteria. I used AI assistants for implementation, testing and documentation. The Six Vessel and Anti-TSV are independent projects in development.
+I wrote *Simulate Learning*, defined the requirements and chose the acceptance criteria. AI assistants contributed substantially to design, implementation, testing, debugging and documentation. This independent project implements selected mechanisms from The Six Vessel. The engineering roles are simulated.
 
 The public repository includes everything needed for the offline TSV demo. The [Dots calendar study](research/dots_calendar/README.md#inspect-or-repeat-the-run) publishes the results and reviewer decisions. Repeating its native tests requires a separate Dots checkout with the specified source files. [Research and attribution](research/simulate-learning.md)
